@@ -195,11 +195,57 @@
       UI.btn('Lägg till medlem', 'member-add', { cls: 'btn-sm', data: { id: t.id } }) + '</div>';
     main += '<div class="table-wrap"><table class="tbl"><thead><tr><th>Namn och roll</th><th class="num">Allokering</th>' +
       '<th class="num">Kapacitet</th><th>' + (epicMode ? 'Beläggning' : 'Belastning') + '</th><th data-opt="1">Allokering totalt</th><th data-opt="2">Primära kompetenser</th><th class="actions"><span class="sr-only">Åtgärder</span></th></tr></thead><tbody>';
+    /*
+     * Varje procent säger vad den är en procent av, i timmar. Förut stod
+     * "100 %", "409 h" och "31 %" i tre kolumner utan att något band dem
+     * ihop: man såg att Hanna låg på 128 % men inte att det är 57 h för
+     * mycket, och timmarna som faktiskt är bokade stod ingenstans. Timmar
+     * är appens gemensamma valuta, och då ska de stå där procenten står.
+     */
+    function stack(value, sub, tone) {
+      return '<span class="numstack"><span>' + value + '</span>' +
+        (sub ? '<span class="sub' + (tone ? ' ' + tone + '-text' : '') + '">' + sub + '</span>' : '') + '</span>';
+    }
+    /*
+     * 50 % av 409 h ska bli 205 h i kolumnen bredvid. Två saker kan göra
+     * att det inte stämmer: personen är överallokerad och får sin tid
+     * minskad, eller teamet har avdrag i perioden. Då står talet före,
+     * så att man ser både vad allokeringen ger och vad som blev kvar.
+     * "minskad" som bricka sa att något hänt, inte hur mycket.
+     */
+    function capSub(m) {
+      var full = (m.workerCap.available * m.tw.allocation) / 100;
+      var why = [];
+      if (m.scaled) why.push('minskning');
+      if (m.capacity < m.gross - 0.5) why.push('avdrag');
+      return why.length && m.capacity < full - 0.5 ? U.fmtH(full) + ' före ' + why.join(' och ') : '';
+    }
     tc.members.sort(function (a, b) { return b.tw.allocation - a.tw.allocation || U.byName(a.worker, b.worker); }).forEach(function (m) {
       var who = [m.tw.role, m.worker.consultant ? 'Konsult' : m.worker.type === 'ai' ? 'AI' : ''].filter(Boolean).join(' · ');
+      var over = m.free < -0.5;
       main += '<tr><td>' + C.workerRef(m.worker, who) + '</td>' +
-        '<td class="num">' + U.fmtPct(m.tw.allocation) + '</td><td class="num"' + (m.scaled ? ' title="Minskad eftersom arbetaren är överallokerad"' : '') + '>' + U.fmtH(m.capacity) + (m.scaled ? ' <span class="badge badge-crit">minskad</span>' : '') + '</td>' +
-        '<td>' + UI.bar(m.loadPct) + '</td><td>' + UI.bar(m.workerCap.allocationPct, { warnAt: 1000, soft: true, title: 'Allokering över alla team och domänroller' }) + '</td>' +
+        /* 50 % av 409 h är 205 h: kedjan från personens egen tid till teamets kapacitet. */
+        '<td class="num">' + stack(U.fmtPct(m.tw.allocation), 'av ' + U.fmtH(m.workerCap.available)) + '</td>' +
+        /*
+         * Brickan "minskad" visas bara när minskningen syns i talen.
+         * wc.scale kan ligga strax under 1 av avrundning, och då stod
+         * brickan på en rad där 80 % av 409 h är precis 327 h: ett märke
+         * som säger att något hänt, utan att något hänt.
+         */
+        '<td class="num"' + (capSub(m) ? ' title="Minskad eftersom arbetaren är överallokerad"' : '') + '>' +
+        stack(U.fmtH(m.capacity) + (capSub(m) ? ' <span class="badge badge-crit">minskad</span>' : ''), capSub(m)) + '</td>' +
+        /*
+         * Det som går över räknas på de avrundade talen som står på
+         * skärmen, inte på de råa. 261,4 h mot 204,5 h skrivs som 261 h
+         * och 205 h, och då måste skillnaden stå som 56 h — annars kan
+         * man inte dra den själv och raden ser ut att räkna fel.
+         */
+        '<td>' + stack(UI.bar(m.loadPct),
+          over ? U.fmtH(m.loaded) + ' · ' + U.fmtNum(Math.round(m.loaded) - Math.round(m.capacity)) + ' h över' : U.fmtH(m.loaded) + ' belastat',
+          over ? 'crit' : '') + '</td>' +
+        '<td>' + stack(UI.bar(m.workerCap.allocationPct, { warnAt: 1000, soft: true, title: 'Allokering över alla team och domänroller' }),
+          U.fmtH(m.workerCap.committed) + ' av ' + U.fmtH(m.workerCap.available),
+          m.workerCap.allocationPct > 100.5 ? 'crit' : '') + '</td>' +
         '<td class="small">' + m.competences.map(C.compRef).join(', ') + '</td>' +
         '<td class="actions">' + UI.iconBtn('edit', 'member-edit', { id: m.tw.id }, 'Ändra ' + m.worker.name) + '</td></tr>';
     });
