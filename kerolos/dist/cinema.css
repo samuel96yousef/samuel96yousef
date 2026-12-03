@@ -132,3 +132,32 @@
 .cine-camera { transform-style: preserve-3d; }
 .page-upplevelse.js-cinema .cine-hero-copy,
 .page-upplevelse.js-cinema .cine-boot { opacity: 0; }
+
+/* ---- Selected works ----------------------------------------------------
+   A crescendo rather than a grid: every frame shares one horizontal axis and
+   grows towards the middle, and the outermost frames run off both edges so the
+   row reads as a longer sheet. This is where the sequence returns to paper, so
+   it carries the rounded shoulder the closing section used to. */
+.cine-selected { position: relative; z-index: 3; overflow: hidden; background: var(--paper); color: var(--ink); border-radius: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 0 0; padding: clamp(4.5rem, 13vh, 7.5rem) 0 clamp(3rem, 8vh, 5rem); }
+.cine-closing { border-radius: 0; padding-top: clamp(3rem, 9vh, 5.5rem); }
+
+/* The brand face, italic: the one serif this design system still keeps, used
+   here as the display line the reference leads with. */
+.cine-selected-head { text-align: center; padding-inline: var(--gutter); }
+.cine-selected-head h2 { font-family: var(--brand); font-style: italic; font-weight: 500; font-size: clamp(2.8rem, 7.4vw, 6rem); line-height: 1; letter-spacing: -.012em; margin: 0; color: var(--ink); }
+.cine-selected-head p { font-family: var(--brand); font-style: italic; font-size: clamp(1rem, 1.5vw, 1.22rem); color: var(--muted); margin: .9rem auto 0; }
+
+.cine-arc { --arc-max: clamp(260px, 44vh, 440px); display: flex; justify-content: center; align-items: center; gap: clamp(7px, 1.1vw, 16px); margin-top: clamp(2.4rem, 6vh, 4.4rem); }
+.cine-arc figure { flex: none; margin: 0; height: var(--arc); aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+.cine-arc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cine-arc figure:nth-child(4) { --arc: var(--arc-max); }
+.cine-arc figure:nth-child(3), .cine-arc figure:nth-child(5) { --arc: calc(var(--arc-max) * .80); }
+.cine-arc figure:nth-child(2), .cine-arc figure:nth-child(6) { --arc: calc(var(--arc-max) * .60); }
+.cine-arc figure:nth-child(1), .cine-arc figure:nth-child(7) { --arc: calc(var(--arc-max) * .44); }
+.cine-selected-note { text-align: center; margin: clamp(2.4rem, 6vh, 4rem) auto 0; padding-inline: var(--gutter); color: var(--muted); font-size: .8rem; }
+
+/* Too narrow for a crescendo: one height, and the row becomes a scroller. */
+@media (max-width: 760px) {
+  .cine-arc { justify-content: flex-start; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--gutter); }
+  .cine-arc figure:nth-child(n) { --arc: min(52vh, 380px); scroll-snap-align: center; }
+}

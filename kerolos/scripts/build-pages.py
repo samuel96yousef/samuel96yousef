@@ -17,7 +17,7 @@ PAGES = {
     'kontakt': ('Planera er bröllopsdag — Kerolos', 'Välj datum, paket och bildstil. Granska och ladda ned ett förfrågningsutkast.', ['contact'], ['inquiry', 'experience', 'calendar'], ['date-dialog', 'inquiry-dialog']),
     'integritet': ('Integritet — Kerolos', 'Information om formuläret, personuppgifter och den privata förhandsversionen.', ['privacy'], [], []),
     'kakor': ('Kakor och lokal lagring — Kerolos', 'Information om lokal lagring och den privata publiceringsplattformen.', ['cookies'], [], []),
-    'upplevelse': ('Kameran — Kerolos', 'En filmisk genomgång: kameran monteras, skärpan landar och kontaktkartan rullar förbi.', ['cinema-hero', 'cinema-viewfinder', 'cinema-strip', 'cinema-aperture', 'cinema-closing'], ['cinema'], []),
+    'upplevelse': ('Kameran — Kerolos', 'En filmisk genomgång: kameran monteras, skärpan landar och kontaktkartan rullar förbi.', ['cinema-hero', 'cinema-viewfinder', 'cinema-strip', 'cinema-aperture', 'cinema-selected', 'cinema-closing'], ['cinema'], []),
     'villkor': ('Om förhandsversionen och bokning — Kerolos', 'Vad förhandsversionen gör och vad som behöver bekräftas inför en riktig bokning.', ['terms'], [], []),
 }
 

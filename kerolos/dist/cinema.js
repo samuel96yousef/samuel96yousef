@@ -233,6 +233,27 @@
     }
   }
 
+  function selectedWorks() {
+    const section = $('[data-cinema-selected]');
+    if (!section) return;
+    const frames = $$('.cine-arc figure', section);
+    // The crescendo builds from its own middle outwards, so the tallest frame
+    // lands first and the edges follow it off the page.
+    const middle = (frames.length - 1) / 2;
+    const outwards = [...frames].sort((a, b) =>
+      Math.abs(frames.indexOf(a) - middle) - Math.abs(frames.indexOf(b) - middle));
+    gsap.from($$('.cine-selected-head > *', section), {
+      y: 26, opacity: 0, duration: .9, stagger: .09, ease: 'power3.out',
+      scrollTrigger: { trigger: section, start: 'top 80%', once: true },
+      clearProps: 'transform,opacity'
+    });
+    gsap.from(outwards, {
+      y: 54, opacity: 0, duration: 1, stagger: .075, ease: 'power3.out',
+      scrollTrigger: { trigger: section, start: 'top 72%', once: true },
+      clearProps: 'transform,opacity'
+    });
+  }
+
   function setup() {
     teardown();
     // Asked for less motion: the camera stays as a plain first screen and the
@@ -242,6 +263,7 @@
     context = gsap.context(() => {
       if (!introPlayed) { introPlayed = true; playIntro(() => window.ScrollTrigger.refresh(true)); }
       buildScenes();
+      selectedWorks();
     });
   }
 

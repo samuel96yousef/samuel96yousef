@@ -14,7 +14,7 @@ const check = (name, ok, detail = '') => {
   if (!ok) failures++;
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`);
 };
-const TITLES = ['cine-hero-title', 'cine-vf-title', 'cine-strip-title', 'cine-aperture-title', 'cine-closing-title'];
+const TITLES = ['cine-hero-title', 'cine-vf-title', 'cine-strip-title', 'cine-aperture-title', 'cine-selected-title', 'cine-closing-title'];
 const visibility = ids => ids.map(id => {
   const el = document.getElementById(id);
   if (!el) return id + ':missing';
@@ -81,6 +81,33 @@ const visibility = ids => ids.map(id => {
   const counters = await page.evaluate(() => [...document.querySelectorAll('[data-cine-counter]')]
     .map(node => node.textContent === node.dataset.cineCounter));
   check('counters settle on their figures', counters.every(Boolean));
+  // Selected works: a crescendo of frames on one axis, bleeding off both edges.
+  await page.evaluate(() => document.querySelector('[data-cinema-selected]').scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(1400);
+  const arc = await page.evaluate(() => {
+    const frames = [...document.querySelectorAll('.cine-arc figure')];
+    const boxes = frames.map(f => f.getBoundingClientRect());
+    return {
+      count: frames.length,
+      heights: boxes.map(b => Math.round(b.height)),
+      axes: boxes.map(b => Math.round(b.top + b.height / 2)),
+      left: Math.round(boxes[0].left),
+      right: Math.round(boxes[boxes.length - 1].right),
+      width: document.documentElement.clientWidth,
+      settled: frames.every(f => Number(getComputedStyle(f).opacity) === 1)
+    };
+  });
+  const middle = (arc.count - 1) / 2;
+  const rises = arc.heights.every((h, i) => i >= middle || h < arc.heights[i + 1]);
+  const mirrors = arc.heights.every((h, i) => h === arc.heights[arc.count - 1 - i]);
+  check('selected works: seven frames', arc.count === 7, String(arc.count));
+  check('selected works: heights crescendo to the middle', rises, arc.heights.join(' / '));
+  check('selected works: the crescendo is symmetric', mirrors);
+  check('selected works: frames share one axis', new Set(arc.axes).size === 1, arc.axes.join(','));
+  check('selected works: outer frames bleed off both edges', arc.left < 0 && arc.right > arc.width,
+    `left=${arc.left} right=${arc.right} vw=${arc.width}`);
+  check('selected works: frames settle fully opaque', arc.settled);
+
   check('no console errors', errors.length === 0, errors.slice(0, 2).join(' | '));
   await context.close();
 
@@ -115,6 +142,12 @@ const visibility = ids => ids.map(id => {
   await page.waitForTimeout(6500);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check('mobile: no horizontal overflow', overflow === 0, overflow + 'px');
+  const narrow = await page.evaluate(() => {
+    const row = document.querySelector('.cine-arc');
+    const heights = [...row.querySelectorAll('figure')].map(f => Math.round(f.getBoundingClientRect().height));
+    return { uniform: new Set(heights).size === 1, height: heights[0], scrolls: row.scrollWidth > row.clientWidth };
+  });
+  check('mobile: one uniform height in a scroller', narrow.uniform && narrow.scrolls, String(narrow.height));
   check('mobile: no errors', small.length === 0, small.slice(0, 2).join(' | '));
   await context.close();
 
