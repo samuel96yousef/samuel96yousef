@@ -65,6 +65,13 @@ npm test
 
 De kontrollerar beteende med simulerad geometri. Granska också utseende, scrollning och animationer i en riktig webbläsare.
 
+Kamerarörelserna (fokusdrag, bländaröppning, pekarparallax) kontrolleras i en riktig webbläsare och kräver Playwright:
+
+```sh
+python -m http.server 8080 --directory dist &
+node scripts/check-viewfinder.cjs
+```
+
 ## Publicera på eget webbhotell
 
 Ladda upp innehållet i dist/ till webbplatsens rot, inklusive undermapparna. En vanlig statisk webbserver med index.html-stöd räcker. Behåll filernas och mapparnas namn.

@@ -20,8 +20,8 @@ PAGES = {
     'villkor': ('Om förhandsversionen och bokning — Kerolos', 'Vad förhandsversionen gör och vad som behöver bekräftas inför en riktig bokning.', ['terms'], [], []),
 }
 
-CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio']
-COMMON_JS = ['vendor/gsap.min', 'vendor/ScrollTrigger.min', 'vendor/SplitText.min', 'vendor/lenis.min', 'routes', 'app', 'annnimate']
+CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio', 'viewfinder']
+COMMON_JS = ['vendor/gsap.min', 'vendor/ScrollTrigger.min', 'vendor/SplitText.min', 'vendor/lenis.min', 'routes', 'app', 'annnimate', 'viewfinder']
 ROUTES = {'bildbibliotek': '/bilder/', 'om': '/om/', 'paket': '/paket/', 'kontakt': '/kontakt/'}
 PACKAGE_KEYS = {'Det lilla': 'det-lilla', 'Berättelsen': 'berattelsen', 'Allt': 'allt'}
 
