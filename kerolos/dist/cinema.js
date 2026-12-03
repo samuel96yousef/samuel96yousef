@@ -139,38 +139,93 @@
       anticipatePin: 1, scrub: 1, invalidateOnRefresh: true
     });
 
-    // Viewfinder: the photograph pulls into focus while the readouts move.
+    // Viewfinder: you focus the camera by scrolling. The box hunts across the
+    // autofocus field, locks on the couple, the lens then opens and the far
+    // field falls away, and the chapter ends by exposing the frame the contact
+    // sheet opens with.
     const vf = $('[data-cinema-vf]');
     if (vf) {
       const state = $('[data-cine-state]', vf);
       const box = $('[data-cine-focusbox]', vf);
+      const points = $$('.cine-af-point', vf);
+      const far = $('[data-cine-far]', vf);
+      const frame = $('[data-cine-frame]', vf);
+      const blackout = $('[data-cine-blackout]', vf);
       const shutter = $('[data-cine-shutter]', vf);
       const aperture = $('[data-cine-aperture]', vf);
       const iso = $('[data-cine-iso]', vf);
+      const exposure = $('[data-cine-exposure]', vf);
       const focus = { value: 0 };
-      gsap.fromTo($('.cine-hud', vf), { opacity: 0 }, {
+      let spot = -1, exposed = false;
+
+      // The hunt wanders the field and ends on the couple, low and centre.
+      const AF = [[24, 32], [50, 32], [76, 32], [24, 56], [50, 56], [76, 56], [24, 80], [50, 80], [76, 80]];
+      const HUNT = [4, 1, 5, 2, 3, 6, 7];
+      const LOCK = 7;
+      const moveTo = index => {
+        if (index === spot) return;
+        spot = index;
+        const [x, y] = AF[index];
+        box.style.left = x + '%';
+        box.style.top = y + '%';
+        far.style.setProperty('--af-x', x + '%');
+        far.style.setProperty('--af-y', y + '%');
+        points.forEach((point, i) => point.classList.toggle('is-active', i === index));
+      };
+
+      // The mirror: too quick to scrub, so it fires on the way past and re-arms
+      // if the reader scrolls back up.
+      const expose = () => {
+        exposed = true;
+        exposure.textContent = '024';
+        state.textContent = '● Exponerad';
+        gsap.timeline()
+          .set(blackout, { opacity: 1 })
+          .to(blackout, { opacity: 0, duration: .16, ease: 'power2.in', delay: .07 })
+          .fromTo(box, { scale: .9 }, { scale: 1, duration: .4, ease: 'back.out(3)' }, 0);
+      };
+
+      shutter.textContent = SHUTTER[0];
+      aperture.textContent = APERTURE[0];
+      iso.textContent = ISO[0];
+      exposure.textContent = '023';
+      state.textContent = 'Söker fokus';
+      state.classList.remove('is-sharp');
+      box.classList.remove('is-sharp');
+      moveTo(HUNT[0]);
+
+      gsap.fromTo([$('.cine-hud', vf), frame], { opacity: 0 }, {
         opacity: 1, ease: 'none',
         scrollTrigger: { trigger: vf, start: 'top 55%', end: 'top top', scrub: true }
       });
-      gsap.timeline({ scrollTrigger: pin(vf, 2600 * scale) })
+      gsap.timeline({ scrollTrigger: pin(vf, 3000 * scale) })
+        // The frame resolves first: the subject comes good, nothing else moves.
         .fromTo($('.cine-vf-photo img', vf),
           { scale: 1.2, filter: 'blur(16px)' },
-          { scale: 1, filter: 'blur(0px)', duration: 3, ease: 'none' }, 0)
+          { scale: 1, filter: 'blur(0px)', duration: 1.2, ease: 'none' }, 0)
         .to(focus, {
           value: 1, duration: 3, ease: 'none',
           onUpdate() {
-            shutter.textContent = pick(SHUTTER, focus.value);
-            aperture.textContent = pick(APERTURE, focus.value);
-            iso.textContent = pick(ISO, focus.value);
-            const sharp = focus.value > .86;
+            const p = focus.value;
+            const metering = Math.min(1, p / .4);
+            const opening = Math.max(0, Math.min(1, (p - .4) / .5));
+            shutter.textContent = pick(SHUTTER, metering);
+            iso.textContent = pick(ISO, metering);
+            aperture.textContent = pick(APERTURE, opening);
+            const sharp = p >= .4;
+            moveTo(sharp ? LOCK : HUNT[Math.min(HUNT.length - 2, Math.floor(p / .4 * (HUNT.length - 1)))]);
             box.classList.toggle('is-sharp', sharp);
             state.classList.toggle('is-sharp', sharp);
-            state.textContent = sharp ? '● I fokus' : 'Söker fokus';
+            if (!exposed) state.textContent = sharp ? '● I fokus' : 'Söker fokus';
+            if (p > .94 && !exposed) expose();
+            if (p < .88 && exposed) { exposed = false; exposure.textContent = '023'; state.textContent = '● I fokus'; }
           }
         }, 0)
-        .fromTo($('.cine-vf-copy', vf), { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, 1.2)
-        .to(box, { scale: .84, duration: .45, ease: 'back.out(3)' }, 2.6)
-        .to(box, { scale: 1, duration: .45, ease: 'power2.out' }, 3.05);
+        .fromTo(box, { scale: 1.9, opacity: .5 }, { scale: 1, opacity: 1, duration: .5, ease: 'power3.out' }, 1.2)
+        // Then the lens opens, and the far field gives way behind the couple.
+        .fromTo(far, { opacity: 0 }, { opacity: 1, duration: .45, ease: 'none' }, 1.26)
+        .fromTo(far, { filter: 'blur(0px)' }, { filter: 'blur(13px)', duration: 1.5, ease: 'none' }, 1.26)
+        .fromTo($('.cine-vf-copy', vf), { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: 'power3.out' }, 1.2);
     }
 
     // Contact sheet: the strip travels sideways and leans with the scroll.

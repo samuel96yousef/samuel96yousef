@@ -81,6 +81,44 @@ const visibility = ids => ids.map(id => {
   const counters = await page.evaluate(() => [...document.querySelectorAll('[data-cine-counter]')]
     .map(node => node.textContent === node.dataset.cineCounter));
   check('counters settle on their figures', counters.every(Boolean));
+  // Viewfinder: hunt, lock, open up, expose — and re-arm on the way back up.
+  const vfState = () => ({
+    ap: document.querySelector('[data-cine-aperture]').textContent,
+    frame: document.querySelector('[data-cine-exposure]').textContent,
+    state: document.querySelector('[data-cine-state]').textContent,
+    sharp: document.querySelector('[data-cine-focusbox]').classList.contains('is-sharp'),
+    top: document.querySelector('[data-cine-focusbox]').style.top,
+    active: [...document.querySelectorAll('.cine-af-point')].findIndex(n => n.classList.contains('is-active')),
+    farOpacity: Number(getComputedStyle(document.querySelector('[data-cine-far]')).opacity),
+    farBlur: getComputedStyle(document.querySelector('[data-cine-far]')).filter,
+    blackout: Number(getComputedStyle(document.querySelector('[data-cine-blackout]')).opacity)
+  });
+  const atVf = async (fraction, source) => {
+    await page.evaluate(f => {
+      const trigger = window.ScrollTrigger.getAll().find(t => t.pin && t.trigger.hasAttribute('data-cinema-vf'));
+      window.scrollTo(0, trigger.start + (trigger.end - trigger.start) * f);
+    }, fraction);
+    await page.waitForTimeout(1200);
+    return page.evaluate(new Function('return (' + source + ')()'));
+  };
+  const source = vfState.toString();
+  const hunting = await atVf(0.15, source);
+  const hunting2 = await atVf(0.30, source);
+  check('viewfinder: hunts with the lens stopped down', !hunting.sharp && hunting.ap === 'f/16' && hunting.farOpacity === 0, JSON.stringify(hunting));
+  check('viewfinder: the focus point moves while hunting', hunting2.active !== hunting.active, `${hunting.active} -> ${hunting2.active}`);
+  const locked = await atVf(0.52, source);
+  check('viewfinder: locks on the couple', locked.sharp && locked.top === '80%' && locked.active === 7, JSON.stringify(locked));
+  const opened = await atVf(0.80, source);
+  check('viewfinder: the lens opens and the far field goes soft',
+    opened.ap !== 'f/16' && opened.farOpacity === 1 && /blur\([1-9]/.test(opened.farBlur), `${opened.ap} ${opened.farBlur}`);
+  const exposedFrame = await atVf(0.99, source);
+  check('viewfinder: the frame is exposed and the mirror returns',
+    exposedFrame.frame === '024' && /Exponerad/.test(exposedFrame.state) && exposedFrame.blackout === 0, JSON.stringify(exposedFrame));
+  const rearmed = await atVf(0.60, source);
+  check('viewfinder: scrolling back re-arms the shutter',
+    rearmed.frame === '023' && !/Exponerad/.test(rearmed.state), JSON.stringify(rearmed));
+  check('viewfinder: and it fires again', (await atVf(0.99, source)).frame === '024');
+
   // Selected works: a crescendo of frames on one axis, bleeding off both edges.
   await page.evaluate(() => document.querySelector('[data-cinema-selected]').scrollIntoView({ block: 'center' }));
   await page.waitForTimeout(1400);
@@ -131,6 +169,13 @@ const visibility = ids => ids.map(id => {
   check('reduced: no overlay and no scroll lock', quiet.overlay === 'relative' && !quiet.locked, quiet.overlay);
   check('reduced: iris is not clipped', quiet.iris === 'none', quiet.iris);
   check('reduced: counters show their figures', quiet.counters.every(Boolean));
+  const still = await page.evaluate(() => ({
+    far: getComputedStyle(document.querySelector('[data-cine-far]')).display,
+    sharp: document.querySelector('[data-cine-focusbox]').classList.contains('is-sharp'),
+    readout: [...document.querySelectorAll('.cine-readout b')].map(n => n.textContent).join(' ')
+  }));
+  check('reduced: one frame, locked and framed', still.far === 'none' && still.sharp && still.readout === '1/500 f/1.8 200 023',
+    JSON.stringify(still));
   await context.close();
 
   // Mobile: the sequence must not widen the page.
@@ -142,6 +187,13 @@ const visibility = ids => ids.map(id => {
   await page.waitForTimeout(6500);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check('mobile: no horizontal overflow', overflow === 0, overflow + 'px');
+  const vfNarrow = await page.evaluate(() => {
+    const readout = document.querySelector('.cine-readout').getBoundingClientRect();
+    const points = [...document.querySelectorAll('.cine-af-point')].filter(n => getComputedStyle(n).display !== 'none').length;
+    return { fits: readout.width <= innerWidth, points, width: Math.round(readout.width) };
+  });
+  check('mobile: the readout fits the frame', vfNarrow.fits, vfNarrow.width + 'px');
+  check('mobile: a single column of focus points', vfNarrow.points === 3, String(vfNarrow.points));
   const narrow = await page.evaluate(() => {
     const row = document.querySelector('.cine-arc');
     const heights = [...row.querySelectorAll('figure')].map(f => Math.round(f.getBoundingClientRect().height));

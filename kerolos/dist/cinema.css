@@ -48,17 +48,48 @@
 
 /* ---- Viewfinder -------------------------------------------------------- */
 .cine-vf-photo { position: absolute; inset: 0; }
-.cine-vf-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Anchored to the ground, so the couple sit at the same height in the frame
+   whatever the window's shape — the focus point can then be a fixed one. */
+.cine-vf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; transform-origin: 50% 80%; }
+
+/* Depth of field. A second copy of the frame, blurred, with a soft hole cut
+   around the point the lens is focused on — so when the readout opens the
+   aperture the picture actually goes shallow instead of only saying so. Only
+   one of the two layers is ever blurred at a time, which keeps the paint cost
+   where it was. */
+.cine-vf-far { position: absolute; inset: 0; opacity: 0;
+  --af-x: 50%; --af-y: 80%;
+  -webkit-mask-image: radial-gradient(ellipse 40% 30% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%);
+  mask-image: radial-gradient(ellipse 40% 30% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%); }
+.cine-vf-far img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+
 .cine-vf-shade { position: absolute; inset: 0; background: linear-gradient(#0c0c0bc4, #0c0c0b1f 42%, #0c0c0b1f 56%, #0c0c0bc9); }
-.cine-hud { position: absolute; inset: clamp(18px, 5vw, 64px); top: calc(var(--header-height, 84px) + clamp(14px, 3vw, 30px)); z-index: 4; pointer-events: none; }
+
+/* Frame lines: the capture area, with everything outside it held back. */
+.cine-vf-frame { position: absolute; inset: clamp(18px, 5vw, 64px); top: calc(var(--header-height, 84px) + clamp(14px, 3vw, 30px)); z-index: 2; pointer-events: none; box-shadow: 0 0 0 100vmax #0c0c0b7a; }
+.cine-vf-blackout { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
+
+/* Autofocus field: nine points, and a box that hunts across them while you
+   scroll and locks on the couple. */
+.cine-af { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cine-af-point { position: absolute; width: 9px; height: 9px; margin: -4.5px; border: 1px solid #ffffff6b; transition: border-color .2s, background-color .2s; }
+.cine-af-point.is-active { border-color: #fff; background: #ffffff33; }
+.cine-af-point:nth-child(3n+1) { left: 24%; }
+.cine-af-point:nth-child(3n+2) { left: 50%; }
+.cine-af-point:nth-child(3n+3) { left: 76%; }
+.cine-af-point:nth-child(-n+3) { top: 32%; }
+.cine-af-point:nth-child(n+4):nth-child(-n+6) { top: 56%; }
+.cine-af-point:nth-child(n+7) { top: 80%; }
+.cine-focusbox { position: absolute; left: 50%; top: 80%; width: 92px; height: 92px; margin: -46px; border: 2px solid #ffffffd9; transition: border-color .25s; }
+.cine-focusbox.is-sharp { border-color: var(--cine-sharp); box-shadow: 0 0 0 1px #0c0c0b4d; }
+
+.cine-hud { position: absolute; inset: clamp(18px, 5vw, 64px); top: calc(var(--header-height, 84px) + clamp(14px, 3vw, 30px)); z-index: 5; pointer-events: none; }
 .cine-bracket { position: absolute; width: 42px; height: 42px; border: 2px solid #ffffffd9; }
 .cine-bracket:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
 .cine-bracket:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
 .cine-bracket:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
 .cine-bracket:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
-.cine-focusbox { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px; border: 2px solid #ffffffd9; transition: border-color .25s; }
-.cine-focusbox.is-sharp { border-color: var(--cine-sharp); }
-.cine-readout { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; gap: clamp(14px, 3vw, 40px); white-space: nowrap; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #fff; text-shadow: 0 1px 10px #000000a8; font-variant-numeric: tabular-nums; }
+.cine-readout { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(14px, 3vw, 40px); row-gap: 7px; max-width: 100%; white-space: nowrap; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #fff; text-shadow: 0 1px 10px #000000a8; font-variant-numeric: tabular-nums; }
 .cine-readout b { color: var(--cine-amber); font-weight: 600; }
 .cine-readout .cine-state { color: #fff; }
 .cine-readout .cine-state.is-sharp { color: var(--cine-sharp); }
@@ -107,10 +138,13 @@
   .cine-hero-copy, .cine-boot { bottom: clamp(84px, 12vh, 120px); }
   .cine-boot { width: min(180px, 44vw); }
   .cine-hero-copy { max-width: 11ch; }
-  .cine-readout { gap: 12px; font-size: .58rem; }
+  .cine-readout { column-gap: 12px; font-size: .58rem; }
   .cine-readout span:nth-child(3) { display: none; }
-  .cine-bracket, .cine-focusbox { width: 32px; height: 32px; }
-  .cine-focusbox { margin: -16px; }
+  .cine-bracket { width: 32px; height: 32px; }
+  .cine-focusbox { width: 58px; height: 58px; margin: -29px; }
+  .cine-af-point:nth-child(3n+1), .cine-af-point:nth-child(3n+3) { display: none; }
+  .cine-vf-far { -webkit-mask-image: radial-gradient(ellipse 58% 22% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%);
+                 mask-image: radial-gradient(ellipse 58% 22% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%); }
   .cine-counters { gap: 20px; }
   .cine-film { height: 44vh; margin-top: -17vh; }
 }
@@ -121,7 +155,7 @@
   .page-upplevelse .cine-hero, .page-upplevelse .cine-vf,
   .page-upplevelse .cine-strip, .page-upplevelse .cine-aperture { height: auto; min-height: 100svh; }
   .cine-film { position: relative; top: auto; margin-top: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
-  .cine-skip, .cine-boot, .cine-flash { display: none; }
+  .cine-skip, .cine-boot, .cine-flash, .cine-vf-far, .cine-vf-blackout { display: none; }
 }
 
 /* With the sequence running, the camera is an overlay: the flash hands over to
