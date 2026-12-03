@@ -1,0 +1,33 @@
+/* Photographs and clear package choices replace repeated pricing boxes. */
+.package-showcase{margin-top:3rem}
+.package-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #c9cbbf;margin-bottom:2rem}
+.package-tabs button{text-align:left;position:relative;padding:1.15rem 1.5rem 1.25rem;transition:background .3s,color .3s}
+.package-tabs button+button{border-left:1px solid #d5d6cd}
+.package-tabs button>span{display:block;font-family:var(--serif);font-size:2rem;line-height:1.2}
+.package-tabs small{display:block;font-size:.875rem;margin-top:.45rem;color:var(--muted)}
+.package-tabs button::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.package-tabs button[aria-selected=true]{background:#faf9f580;color:var(--wine)}
+.package-tabs button[aria-selected=true]::after{transform:scaleX(1)}
+.package-tabs button:focus-visible{outline-offset:-6px}
+.package-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+.package-showcase.is-enhanced .package-scene{margin-bottom:0}
+.package-scene-photo{position:relative;min-height:100%;overflow:hidden;background:#c3c0b5;isolation:isolate}
+.package-scene-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.package-scene-photo::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#17201785);pointer-events:none}
+.package-scene-photo figcaption{position:absolute;z-index:1;bottom:2rem;left:2rem;right:2rem;color:var(--paper);font:italic clamp(1.7rem,2.6vw,2.6rem)/1.15 var(--serif);max-width:15ch}
+.package-story{padding:clamp(2rem,4vw,4rem);min-height:640px;display:flex;flex-direction:column;align-items:flex-start}
+.package-story .eyebrow{font-size:.75rem;letter-spacing:.08em;color:var(--wine)}
+.package-story h3{font-size:clamp(3rem,4.8vw,5.2rem);line-height:1.05;letter-spacing:-.045em;margin-top:.8rem}
+.package-story .package-description{font-size:1rem;line-height:1.7;max-width:38ch;min-height:0;margin-top:1rem}
+.package-investment{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.25rem;margin-top:1.5rem}
+.package-investment .package-price{font-size:2.8rem;margin:0;white-space:nowrap}
+.package-investment .package-duration{font-family:var(--sans);font-size:.875rem;letter-spacing:0;margin:0;color:var(--muted)}
+.package-story ul{list-style:none;padding:1.25rem 0 1.5rem;margin:1.5rem 0 0;width:100%;border-top:1px solid var(--line);min-height:195px}
+.package-story li{font-size:.9375rem;line-height:1.65;position:relative;padding:.3rem 0 .3rem 1.25rem}
+.package-story li::before{content:'';width:5px;height:5px;border-radius:50%;background:#9d7b84;position:absolute;left:0;top:.95rem}
+.package-story>.button{margin-top:auto;min-width:210px;justify-content:center}
+.package-footnote{margin-top:1.5rem}
+.package-footnote p{max-width:54ch;font-size:.875rem}
+@media(max-width:1000px){.package-story{padding:2.25rem;min-height:670px}.package-story h3{font-size:3.7rem}.package-tabs button>span{font-size:1.7rem}.package-tabs button{padding:1rem}.package-story ul{min-height:220px}}
+@media(max-width:700px){.package-showcase{margin-top:2rem}.package-tabs{margin-bottom:1.25rem}.package-tabs button{padding:1rem .65rem}.package-tabs button>span{font-family:var(--sans);font-size:.875rem;font-weight:600;line-height:1.5}.package-tabs small{font-size:.8125rem;line-height:1.6;max-width:8ch}.package-scene{grid-template-columns:1fr;border-radius:6px}.package-scene-photo{min-height:0;aspect-ratio:1.65}.package-scene-photo figcaption{bottom:1.25rem;left:1.5rem;right:1.5rem;font-size:1.8rem;max-width:17ch}.package-story{padding:1.75rem 1.5rem;min-height:600px}.package-story h3{font-size:3.6rem}.package-story .package-description{max-width:none}.package-story ul{min-height:210px}.package-story>.button{width:100%}.package-investment{gap:.25rem 1rem}.package-footnote p{font-size:.8125rem}}
+@media(max-width:375px){.package-tabs button{padding-inline:.4rem}.package-tabs button>span{font-size:.8125rem}.package-story{padding-inline:1.25rem}}

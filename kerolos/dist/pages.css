@@ -1,0 +1,63 @@
+/* Native pages, with photography carrying the visual identity. */
+.desktop-nav a[aria-current=page]{color:var(--wine);text-decoration:underline;text-underline-offset:7px}
+.mobile-menu a[aria-current=page]{color:var(--wine);text-decoration:underline;text-underline-offset:8px}
+.page-bilder .library-heading h1,.page-paket .section-heading h1,.page-om .about-copy h1,.page-kontakt .contact-copy h1{font-size:clamp(3.75rem,7vw,7.25rem);line-height:1;letter-spacing:-.04em}
+.page-bilder .photo-library{padding-top:clamp(48px,7vw,96px)}
+.page-bilder .library-heading h1{max-width:14ch;margin-inline:auto}
+.page-bilder .library-intro{margin-top:24px}
+.page-paket .packages,.page-om .about{padding-top:clamp(48px,7vw,96px)}
+.page-om .about{min-height:calc(100svh - var(--header-height))}
+.page-om .about-copy .lead{margin-top:32px}
+.page-om .about-visual{align-self:center}
+.package-teaser{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,8vw,128px);align-items:center}
+.package-teaser h2{max-width:13ch}
+.package-teaser p{font-size:1.25rem;max-width:35ch;margin-block:24px}
+.package-teaser img{width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:24px}
+.package-teaser figcaption{font-size:.9375rem;color:var(--muted);margin-top:12px}
+.page-cta{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--soft)}
+.page-cta h2{font-size:clamp(3rem,5vw,5.25rem)}
+.page-kontakt{background:var(--paper)}
+.page-kontakt .contact{display:block;max-width:960px;margin-inline:auto;background:transparent;padding-top:64px}
+.page-kontakt .contact-copy{display:block;max-width:720px}
+.page-kontakt .contact-copy h1{font-size:clamp(3.5rem,6.5vw,6.5rem)}
+.page-kontakt .contact-copy>p{margin-top:24px;max-width:42ch}
+.page-kontakt .form-wrap{padding:48px 0 0;background:none;border:0;box-shadow:none;border-radius:0;max-width:720px}
+.page-kontakt .contact-photo{display:none}
+.page-kontakt .inquiry-step h3{font-size:2.5rem}
+.page-kontakt .demo-note p,.page-kontakt .privacy-note,.page-kontakt .inquiry-selection{font-size:.9375rem}
+.page-kontakt .contact-copy>p{font-size:1.125rem}
+.page-kontakt .field input:focus-visible,.page-kontakt .field select:focus-visible,.page-kontakt .field textarea:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.draft-storage{margin-block:24px 0;padding-top:24px;border-top:1px solid var(--line)}
+.draft-storage label{font-size:1rem;display:flex;gap:12px;align-items:flex-start}
+.draft-storage input{accent-color:var(--wine);margin-top:5px}
+.draft-storage p{font-size:.9375rem;color:var(--muted);margin-top:8px}
+.draft-storage button{font-size:1rem;text-decoration:underline;text-underline-offset:4px;padding:8px 0;margin-top:4px}
+.policy-page{max-width:880px;padding:64px var(--gutter) 96px;margin-inline:auto}
+.policy-page h1{font-size:clamp(3.25rem,6vw,5.5rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:32px}
+.policy-page h2{font-size:2rem;line-height:1.2;letter-spacing:-.02em;margin-top:40px;margin-bottom:16px}
+.policy-page p,.policy-page li{font-size:1.125rem;line-height:1.65}
+.policy-page p+p{margin-top:16px}
+.policy-page a,.privacy-note a{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.policy-page table{width:100%;border-collapse:collapse;font-size:1rem;margin-block:24px}
+.policy-page th,.policy-page td{border-bottom:1px solid var(--line);padding:12px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.policy-page .policy-status{color:var(--muted);font-size:1rem}
+.site-legal-links{flex-wrap:wrap;justify-content:flex-end}
+.footer-bottom a{font-size:.9375rem;text-underline-offset:4px}
+.footer-bottom a:hover{text-decoration:underline}
+.prototype-note{font-size:.9375rem;color:var(--muted);margin-top:24px;max-width:55ch}
+.stack-source-note{font-size:.9375rem;color:var(--muted);padding-bottom:32px}
+.stack-source-note a{text-decoration:underline;text-underline-offset:4px}
+/* Independent scale keeps press feedback separate from magnetic transforms. */
+.button:not(.glass-cta),.calendar-navigation button,.library-filters button{transition-property:color,background-color,border-color,box-shadow,transform,scale;transition-duration:.18s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.button:not(.glass-cta):not(:disabled):active,.calendar-navigation button:not(:disabled):active,.library-filters button:not(:disabled):active{scale:.97}
+html.reduced-motion .button,html.reduced-motion .calendar-navigation button,html.reduced-motion .library-filters button{scale:1;transition:none}
+@media(prefers-reduced-motion:reduce){.button,.calendar-navigation button,.library-filters button{scale:1!important;transition:none!important}}
+@media(max-width:850px){.page-om .about{min-height:auto}.page-om .about-copy h1{font-size:4.5rem}}
+@media(max-width:600px){.package-teaser{grid-template-columns:1fr;gap:32px}.package-teaser figure{max-width:90%;margin-left:auto}.package-teaser img{aspect-ratio:1.2;border-radius:24px}.page-cta{align-items:flex-start;flex-direction:column}.page-bilder .library-heading h1,.page-paket .section-heading h1,.page-om .about-copy h1,.page-kontakt .contact-copy h1{font-size:3.5rem}.page-kontakt .contact{padding-top:48px}.page-kontakt .form-wrap{padding-top:32px}.policy-page{padding-block:48px 64px}.site-legal-links{justify-content:flex-start}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:page-out .16s ease both}
+::view-transition-new(root){animation:page-in .24s ease both}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+html.reduced-motion::view-transition-old(root),html.reduced-motion::view-transition-new(root){animation:none}
