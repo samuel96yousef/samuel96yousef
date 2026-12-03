@@ -17,10 +17,11 @@ PAGES = {
     'kontakt': ('Planera er bröllopsdag — Kerolos', 'Välj datum, paket och bildstil. Granska och ladda ned ett förfrågningsutkast.', ['contact'], ['inquiry', 'experience', 'calendar'], ['date-dialog', 'inquiry-dialog']),
     'integritet': ('Integritet — Kerolos', 'Information om formuläret, personuppgifter och den privata förhandsversionen.', ['privacy'], [], []),
     'kakor': ('Kakor och lokal lagring — Kerolos', 'Information om lokal lagring och den privata publiceringsplattformen.', ['cookies'], [], []),
+    'upplevelse': ('Kameran — Kerolos', 'En filmisk genomgång: kameran monteras, skärpan landar och kontaktkartan rullar förbi.', ['cinema-hero', 'cinema-viewfinder', 'cinema-strip', 'cinema-aperture', 'cinema-closing'], ['cinema'], []),
     'villkor': ('Om förhandsversionen och bokning — Kerolos', 'Vad förhandsversionen gör och vad som behöver bekräftas inför en riktig bokning.', ['terms'], [], []),
 }
 
-CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio', 'viewfinder']
+CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio', 'viewfinder', 'cinema']
 COMMON_JS = ['vendor/gsap.min', 'vendor/ScrollTrigger.min', 'vendor/SplitText.min', 'vendor/lenis.min', 'routes', 'app', 'annnimate', 'viewfinder']
 ROUTES = {'bildbibliotek': '/bilder/', 'om': '/om/', 'paket': '/paket/', 'kontakt': '/kontakt/'}
 PACKAGE_KEYS = {'Det lilla': 'det-lilla', 'Berättelsen': 'berattelsen', 'Allt': 'allt'}

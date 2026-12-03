@@ -70,6 +70,7 @@ Kamerarörelserna (fokusdrag, bländaröppning, pekarparallax) kontrolleras i en
 ```sh
 python -m http.server 8080 --directory dist &
 node scripts/check-viewfinder.cjs
+node scripts/check-cinema.cjs
 ```
 
 ## Publicera på eget webbhotell

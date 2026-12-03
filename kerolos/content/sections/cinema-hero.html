@@ -1,0 +1,61 @@
+<section class="cine-hero" id="kameran" aria-labelledby="cine-hero-title" data-cinema-hero>
+  <div class="cine-stage" aria-hidden="true">
+    <svg class="cine-camera" id="cine-camera" viewBox="0 0 420 280" role="presentation" focusable="false">
+      <defs>
+        <linearGradient id="cine-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#32322f"/><stop offset=".55" stop-color="#1d1d1b"/><stop offset="1" stop-color="#101010"/></linearGradient>
+        <linearGradient id="cine-plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a46"/><stop offset="1" stop-color="#26262300"/></linearGradient>
+        <radialGradient id="cine-glass" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="#9fb6c9" stop-opacity=".30"/><stop offset=".45" stop-color="#3f5f74" stop-opacity=".22"/><stop offset=".82" stop-color="#1b2a33" stop-opacity=".9"/><stop offset="1" stop-color="#07090b"/></radialGradient>
+        <linearGradient id="cine-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".16"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g id="cine-tilt">
+        <g class="cine-part" data-part="body">
+          <rect x="54" y="104" width="312" height="140" rx="22" fill="url(#cine-body)"/>
+          <rect x="54.6" y="104.6" width="310.8" height="138.8" rx="21.4" fill="none" stroke="#ffffff14"/>
+          <rect x="72" y="150" width="78" height="62" rx="8" fill="#0d0d0c" stroke="#ffffff10"/>
+          <rect x="72" y="150" width="78" height="62" rx="8" fill="none" stroke="#ffffff0e" stroke-dasharray="1 2.4"/>
+        </g>
+        <g class="cine-part" data-part="plate">
+          <rect x="74" y="74" width="272" height="36" rx="11" fill="#2b2b28"/>
+          <rect x="74" y="74" width="272" height="18" rx="11" fill="url(#cine-plate)"/>
+          <rect x="74.5" y="74.5" width="271" height="35" rx="10.5" fill="none" stroke="#ffffff1c"/>
+          <rect x="188" y="56" width="58" height="22" rx="6" fill="#232320" stroke="#ffffff14"/>
+        </g>
+        <g class="cine-part" data-part="dial">
+          <circle cx="116" cy="70" r="25" fill="#26262300"/>
+          <circle cx="116" cy="70" r="24" fill="#2e2e2a" stroke="#ffffff22"/>
+          <circle cx="116" cy="70" r="24" fill="none" stroke="#000000aa" stroke-width="3" stroke-dasharray=".8 3.1"/>
+          <circle cx="116" cy="70" r="13" fill="#1a1a18" stroke="#ffffff18"/>
+          <rect x="114.6" y="50" width="2.8" height="9" rx="1.4" fill="#c9bda6"/>
+        </g>
+        <g class="cine-part" data-part="shutter">
+          <circle cx="166" cy="72" r="13" fill="#2a2a27" stroke="#ffffff1f"/>
+          <circle cx="166" cy="72" r="8" fill="#8f6b5a"/>
+          <circle cx="166" cy="72" r="8" fill="none" stroke="#ffffff33"/>
+        </g>
+        <g class="cine-part" data-part="lens">
+          <circle cx="268" cy="176" r="74" fill="#141413" stroke="#000" stroke-width="3"/>
+          <circle cx="268" cy="176" r="74" fill="none" stroke="#ffffff1c"/>
+          <circle cx="268" cy="176" r="66" fill="none" stroke="#0c0c0b" stroke-width="10"/>
+          <circle cx="268" cy="176" r="66" fill="none" stroke="#ffffff16" stroke-width="10" stroke-dasharray=".6 2.2"/>
+          <circle cx="268" cy="176" r="56" fill="none" stroke="#1f1f1d" stroke-width="7"/>
+          <circle cx="268" cy="176" r="51" fill="none" stroke="#c9bda6" stroke-opacity=".22" stroke-width=".8"/>
+          <circle id="cine-glass-eye" cx="268" cy="176" r="48" fill="url(#cine-glass)"/>
+          <circle cx="268" cy="176" r="40" fill="none" stroke="#7fb3c9" stroke-opacity=".16"/>
+          <circle cx="268" cy="176" r="29" fill="none" stroke="#c98fa6" stroke-opacity=".13"/>
+          <ellipse cx="248" cy="156" rx="17" ry="7" fill="#fff" fill-opacity=".10" transform="rotate(-38 248 156)"/>
+          <circle cx="268" cy="176" r="48" fill="url(#cine-sheen)"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="cine-hero-copy">
+    <h1 id="cine-hero-title"><span class="line"><span>Allt sitter</span></span><span class="line"><span>på plats.</span></span></h1>
+    <p class="cine-hero-lead">Utrustningen är bara början. Resten är er dag.</p>
+  </div>
+  <div class="cine-boot" data-cine-boot>
+    <p class="cine-boot-label"><span data-cine-stage-label>Monterar kameran</span><b><span data-cine-count>0</span>%</b></p>
+    <div class="cine-boot-track"><i data-cine-boot-bar></i></div>
+  </div>
+  <button class="cine-skip" type="button" data-cine-skip>Hoppa över</button>
+  <div class="cine-flash" data-cine-flash></div>
+</section>
