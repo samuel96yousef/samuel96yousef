@@ -1,0 +1,33 @@
+/* A photographic trail inspired by the supplied Kingsley M. screen recording. */
+.hero-trail { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 50%; pointer-events: none; transform-style: preserve-3d; animation: photo-trail-appear 1.1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes photo-trail-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.hero-art[data-trail-state=paused] .hero-trail { animation-play-state: paused; }
+.hero-trail-card { position: absolute; left: 0; top: 0; width: var(--trail-card-width, 300px); aspect-ratio: 3 / 2; overflow: hidden; border-radius: 18px; border: 1px solid #ffffff30; background: #213b31; box-shadow: 0 1px 2px #00000030, 0 12px 28px #00000045; transform-origin: center; will-change: transform; }
+.hero-trail-card img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.hero-trail-card:first-child { border-color: #ffffff70; box-shadow: 0 1px 3px #0000003d, 0 12px 30px -6px #00000066, 0 40px 72px -24px #00000066; }
+.hero-trail-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 #ffffff26; pointer-events: none; }
+.hero-trail-card:first-child img { object-position: 50% 28%; }
+.has-photo-trail .hero-plane-main, .has-photo-trail .hero-plane-detail { visibility: hidden; pointer-events: none; }
+.has-photo-trail { perspective: none; }
+.hero-trail-controls { position: absolute; bottom: -12px; right: 0; z-index: 20; display: flex; align-items: center; gap: 4px; padding: 5px; border: 1px solid #ffffff26; border-radius: 999px; color: #f7f5ee; background: #142e28ed; box-shadow: inset 0 1px 0 #ffffff0d, 0 8px 28px #00000033; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hero-trail-controls button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; border-radius: 999px; color: inherit; font-size: 1rem; line-height: 1.2; transition: background-color 180ms, scale 220ms var(--ease-settle); }
+.hero-trail-controls button:hover, .hero-trail-controls button:focus-visible { background: #ffffff14; }
+.hero-trail-controls button:focus-visible { outline: 2px solid #f7f5ee; outline-offset: 3px; }
+.hero-trail-controls button:active { scale: .97; }
+.hero-trail-controls .hero-trail-play { width: 44px; padding: 0; }
+.hero-trail-controls .ui-icon { width: 18px; height: 18px; flex: 0 0 18px; }
+.hero-trail-open > span { transform: translateY(-.035em); }
+.hero-trail-note { position: absolute; bottom: calc(100% + 10px); right: 8px; color: #c5d1c5; font-size: .8125rem; white-space: nowrap; }
+.hero-trail-play[aria-pressed=true] .ui-icon { transform: translateX(1px); }
+.hero-trail-card { backface-visibility: hidden; }
+@media (max-width: 720px) {
+  .has-photo-trail { height: clamp(360px, 104vw, 540px); }
+  .hero-trail-controls { bottom: -16px; right: 0; }
+  .hero-trail-card { border-radius: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-trail-controls button { transition: none; }
+  .hero-trail-controls button:active { scale: 1; }
+}
+html.reduced-motion .hero-trail-controls button { transition: none; }
+html.reduced-motion .hero-trail-controls button:active { scale: 1; }

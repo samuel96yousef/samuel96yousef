@@ -1,0 +1,197 @@
+/* The camera sequence: a dark, scroll-driven route that ends on paper, so the
+   site's own footer still arrives on its own ground. Scoped to this page only;
+   nothing here reaches the rest of the site. */
+
+.page-upplevelse {
+  --cine-ink: #f1efe9;
+  --cine-dim: #9a968c;
+  --cine-bg: #0c0c0b;
+  --cine-amber: #c9a227;
+  --cine-sharp: #6ee7a0;
+  background: var(--cine-bg);
+}
+.page-upplevelse main { padding: 0; }
+.page-upplevelse .cine-hero,
+.page-upplevelse .cine-vf,
+.page-upplevelse .cine-strip,
+.page-upplevelse .cine-aperture { position: relative; overflow: hidden; width: 100%; height: 100svh; min-height: 560px; background: var(--cine-bg); color: var(--cine-ink); }
+
+/* The header rides over the sequence rather than sitting above it. */
+.page-upplevelse .header { position: fixed; inset: 0 0 auto; background: transparent; border-bottom: 0; color: var(--cine-ink); z-index: 40; }
+.page-upplevelse .header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0c0c0bcc, #0c0c0b00); pointer-events: none; }
+.page-upplevelse .header a, .page-upplevelse .wordmark, .page-upplevelse .desktop-nav a { color: var(--cine-ink); }
+.page-upplevelse .menu-toggle { color: var(--cine-ink); border-color: #ffffff2e; }
+
+.page-upplevelse .eyebrow { color: var(--cine-dim); }
+.page-upplevelse h1, .page-upplevelse h2 { font-family: var(--sans); font-weight: 600; line-height: .96; letter-spacing: -.045em; text-wrap: balance; }
+.page-upplevelse h1 em, .page-upplevelse h2 em { font-style: normal; color: var(--cine-dim); }
+
+/* ---- Hero: the camera assembles ---------------------------------------- */
+.cine-hero { display: grid; place-items: center; }
+.cine-stage { position: absolute; inset: 0; display: grid; place-items: center; }
+.cine-camera { width: min(76vw, 760px); height: auto; overflow: visible; filter: drop-shadow(0 40px 80px #000000a8); }
+.cine-hero-copy { position: absolute; left: var(--gutter); bottom: clamp(104px, 16vh, 168px); z-index: 3; max-width: min(46vw, 620px); pointer-events: none; }
+.cine-hero-copy h1 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); margin: 0; }
+.cine-hero-copy h1 .line { display: block; overflow: hidden; padding: .08em .14em .2em .02em; margin: -.08em -.14em -.2em -.02em; }
+.cine-hero-copy h1 .line > span { display: block; }
+.cine-hero-lead { margin: 1.1rem 0 0; color: var(--cine-dim); font-size: clamp(.95rem, 1.3vw, 1.08rem); max-width: 30ch; }
+
+.cine-boot { position: absolute; right: var(--gutter); bottom: clamp(104px, 16vh, 168px); z-index: 3; width: min(260px, 54vw); }
+.cine-boot-label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 .7rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cine-dim); font-variant-numeric: tabular-nums; }
+.cine-boot-label b { color: var(--cine-amber); font-weight: 600; }
+.cine-boot-track { height: 1px; background: #ffffff26; overflow: hidden; }
+.cine-boot-track i { display: block; height: 100%; width: 100%; background: var(--cine-amber); transform: scaleX(0); transform-origin: left; }
+
+.cine-skip { position: absolute; top: calc(var(--header-height, 84px) + 14px); right: var(--gutter); z-index: 6; background: none; border: 0; padding: .4rem; color: var(--cine-ink); opacity: .55; cursor: pointer; font: inherit; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+.cine-skip:hover, .cine-skip:focus-visible { opacity: 1; }
+.cine-flash { position: fixed; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; }
+
+/* ---- Viewfinder -------------------------------------------------------- */
+.cine-vf-photo { position: absolute; inset: 0; }
+/* Anchored to the ground, so the couple sit at the same height in the frame
+   whatever the window's shape — the focus point can then be a fixed one. */
+.cine-vf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; transform-origin: 50% 80%; }
+
+/* Depth of field. A second copy of the frame, blurred, with a soft hole cut
+   around the point the lens is focused on — so when the readout opens the
+   aperture the picture actually goes shallow instead of only saying so. Only
+   one of the two layers is ever blurred at a time, which keeps the paint cost
+   where it was. */
+.cine-vf-far { position: absolute; inset: 0; opacity: 0;
+  --af-x: 50%; --af-y: 80%;
+  -webkit-mask-image: radial-gradient(ellipse 40% 30% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%);
+  mask-image: radial-gradient(ellipse 40% 30% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%); }
+.cine-vf-far img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+
+.cine-vf-shade { position: absolute; inset: 0; background: linear-gradient(#0c0c0bc4, #0c0c0b1f 42%, #0c0c0b1f 56%, #0c0c0bc9); }
+
+/* Frame lines: the capture area, with everything outside it held back. */
+.cine-vf-frame { position: absolute; inset: clamp(18px, 5vw, 64px); top: calc(var(--header-height, 84px) + clamp(14px, 3vw, 30px)); z-index: 2; pointer-events: none; box-shadow: 0 0 0 100vmax #0c0c0b7a; }
+.cine-vf-blackout { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; }
+
+/* Autofocus field: nine points, and a box that hunts across them while you
+   scroll and locks on the couple. */
+.cine-af { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cine-af-point { position: absolute; width: 9px; height: 9px; margin: -4.5px; border: 1px solid #ffffff6b; transition: border-color .2s, background-color .2s; }
+.cine-af-point.is-active { border-color: #fff; background: #ffffff33; }
+.cine-af-point:nth-child(3n+1) { left: 24%; }
+.cine-af-point:nth-child(3n+2) { left: 50%; }
+.cine-af-point:nth-child(3n+3) { left: 76%; }
+.cine-af-point:nth-child(-n+3) { top: 32%; }
+.cine-af-point:nth-child(n+4):nth-child(-n+6) { top: 56%; }
+.cine-af-point:nth-child(n+7) { top: 80%; }
+.cine-focusbox { position: absolute; left: 50%; top: 80%; width: 92px; height: 92px; margin: -46px; border: 2px solid #ffffffd9; transition: border-color .25s; }
+.cine-focusbox.is-sharp { border-color: var(--cine-sharp); box-shadow: 0 0 0 1px #0c0c0b4d; }
+
+.cine-hud { position: absolute; inset: clamp(18px, 5vw, 64px); top: calc(var(--header-height, 84px) + clamp(14px, 3vw, 30px)); z-index: 5; pointer-events: none; }
+.cine-bracket { position: absolute; width: 42px; height: 42px; border: 2px solid #ffffffd9; }
+.cine-bracket:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.cine-bracket:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.cine-bracket:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.cine-bracket:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.cine-readout { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(14px, 3vw, 40px); row-gap: 7px; max-width: 100%; white-space: nowrap; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #fff; text-shadow: 0 1px 10px #000000a8; font-variant-numeric: tabular-nums; }
+.cine-readout b { color: var(--cine-amber); font-weight: 600; }
+.cine-readout .cine-state { color: #fff; }
+.cine-readout .cine-state.is-sharp { color: var(--cine-sharp); }
+.cine-vf-copy { position: absolute; left: var(--gutter); top: clamp(132px, 19vh, 210px); z-index: 4; max-width: min(44vw, 560px); }
+.cine-vf-copy .eyebrow { color: #ffffffd4; text-shadow: 0 1px 14px #000000a6; }
+.cine-vf-copy h2 em { color: #ffffffab; }
+.cine-vf-copy h2 { font-size: clamp(2.4rem, 5.2vw, 4.6rem); margin: .6rem 0 0; text-shadow: 0 2px 34px #00000073; }
+
+/* ---- Contact sheet ----------------------------------------------------- */
+.cine-strip-head { position: absolute; left: var(--gutter); top: clamp(110px, 15vh, 170px); z-index: 3; max-width: min(46vw, 580px); }
+.cine-strip-head h2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); margin: .6rem 0 0; }
+.cine-film { position: absolute; left: 0; top: 50%; height: 56vh; margin-top: -22vh; display: flex; align-items: center; padding: 0 8vw; background: #262216; border-block: 1px solid #000; will-change: transform; transform-origin: left center; }
+.cine-film::before, .cine-film::after { content: ""; position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, #26221600 0 15px, #0a0908 15px 34px, #26221600 34px 52px); }
+.cine-film::before { top: 10px; }
+.cine-film::after { bottom: 10px; }
+.cine-film figure { position: relative; flex: none; height: calc(100% - 112px); margin: -14px clamp(8px, 1.4vw, 22px) 0; }
+.cine-frame { height: 100%; overflow: hidden; border-radius: 2px; }
+.cine-film img { height: 100%; width: auto; display: block; will-change: transform; }
+.cine-film figcaption { position: absolute; left: 0; right: 0; top: calc(100% + 7px); display: flex; justify-content: space-between; gap: 1.4rem; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--cine-amber); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cine-film figcaption span:last-child { color: var(--cine-dim); }
+
+/* ---- Aperture ---------------------------------------------------------- */
+.cine-aperture { display: grid; place-items: center; }
+.cine-iris { position: absolute; inset: 0; }
+.cine-iris img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; display: block; }
+.cine-iris::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0c0c0bdb, #0c0c0b30 62%); }
+.cine-iris-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; border: 1px solid #ffffff55; border-radius: 50%; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; }
+.cine-aperture-copy { position: absolute; left: var(--gutter); bottom: clamp(96px, 15vh, 150px); z-index: 3; max-width: min(42vw, 520px); }
+.cine-aperture-copy h2 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); margin: .6rem 0 0; }
+.cine-aperture-copy p { margin: 1.1rem 0 0; color: var(--cine-dim); font-size: clamp(.92rem, 1.2vw, 1.02rem); }
+.cine-counters { position: absolute; right: var(--gutter); bottom: clamp(96px, 15vh, 150px); z-index: 3; display: flex; gap: clamp(22px, 5vw, 64px); text-align: right; margin: 0; }
+.cine-counters dt { font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--cine-dim); }
+.cine-counters dd { margin: .3rem 0 0; }
+.cine-counters b { font-family: var(--sans); font-weight: 600; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.cine-note { position: absolute; right: var(--gutter); bottom: clamp(60px, 9vh, 96px); z-index: 3; margin: 0; color: var(--cine-dim); font-size: .7rem; }
+
+/* ---- Closing: back onto paper, so the site footer lands on its own ground */
+.cine-closing { position: relative; z-index: 3; background: var(--paper); color: var(--ink); border-radius: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 0 0; padding: clamp(5rem, 16vh, 9rem) var(--gutter) clamp(3rem, 8vh, 5rem); }
+.cine-closing-inner { max-width: 1180px; margin-inline: auto; }
+.cine-closing h2 { font-family: var(--sans); font-weight: 600; font-size: clamp(2.8rem, 6.6vw, 5.4rem); line-height: .96; letter-spacing: -.045em; margin: .6rem 0 0; }
+.cine-closing h2 em { font-style: normal; color: var(--muted); }
+.cine-closing p { margin: 1.4rem 0 0; max-width: 42ch; color: var(--muted); }
+.cine-closing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 2.4rem; }
+
+@media (max-width: 760px) {
+  .cine-hero-copy, .cine-boot { bottom: clamp(84px, 12vh, 120px); }
+  .cine-boot { width: min(180px, 44vw); }
+  .cine-hero-copy { max-width: 11ch; }
+  .cine-readout { column-gap: 12px; font-size: .58rem; }
+  .cine-readout span:nth-child(3) { display: none; }
+  .cine-bracket { width: 32px; height: 32px; }
+  .cine-focusbox { width: 58px; height: 58px; margin: -29px; }
+  .cine-af-point:nth-child(3n+1), .cine-af-point:nth-child(3n+3) { display: none; }
+  .cine-vf-far { -webkit-mask-image: radial-gradient(ellipse 58% 22% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%);
+                 mask-image: radial-gradient(ellipse 58% 22% at var(--af-x) var(--af-y), #0000 0 52%, #000 100%); }
+  .cine-counters { gap: 20px; }
+  .cine-film { height: 44vh; margin-top: -17vh; }
+}
+
+/* Without JavaScript, and with less motion asked for, the sequence is simply a
+   set of pages: everything present, nothing hidden behind an animation. */
+@media (prefers-reduced-motion: reduce) {
+  .page-upplevelse .cine-hero, .page-upplevelse .cine-vf,
+  .page-upplevelse .cine-strip, .page-upplevelse .cine-aperture { height: auto; min-height: 100svh; }
+  .cine-film { position: relative; top: auto; margin-top: 0; overflow-x: auto; overscroll-behavior-inline: contain; }
+  .cine-skip, .cine-boot, .cine-flash, .cine-vf-far, .cine-vf-blackout { display: none; }
+}
+
+/* With the sequence running, the camera is an overlay: the flash hands over to
+   the viewfinder, which is the first section in flow. Without JavaScript the
+   camera is simply the first screen of the page. */
+.page-upplevelse.js-cinema .cine-hero { position: fixed; inset: 0; height: 100%; z-index: 80; }
+.cine-stage { perspective: 1400px; }
+.cine-camera { transform-style: preserve-3d; }
+.page-upplevelse.js-cinema .cine-hero-copy,
+.page-upplevelse.js-cinema .cine-boot { opacity: 0; }
+
+/* ---- Selected works ----------------------------------------------------
+   A crescendo rather than a grid: every frame shares one horizontal axis and
+   grows towards the middle, and the outermost frames run off both edges so the
+   row reads as a longer sheet. This is where the sequence returns to paper, so
+   it carries the rounded shoulder the closing section used to. */
+.cine-selected { position: relative; z-index: 3; overflow: hidden; background: var(--paper); color: var(--ink); border-radius: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 48px) 0 0; padding: clamp(4.5rem, 13vh, 7.5rem) 0 clamp(3rem, 8vh, 5rem); }
+.cine-closing { border-radius: 0; padding-top: clamp(3rem, 9vh, 5.5rem); }
+
+/* The brand face, italic: the one serif this design system still keeps, used
+   here as the display line the reference leads with. */
+.cine-selected-head { text-align: center; padding-inline: var(--gutter); }
+.cine-selected-head h2 { font-family: var(--brand); font-style: italic; font-weight: 500; font-size: clamp(2.8rem, 7.4vw, 6rem); line-height: 1; letter-spacing: -.012em; margin: 0; color: var(--ink); }
+.cine-selected-head p { font-family: var(--brand); font-style: italic; font-size: clamp(1rem, 1.5vw, 1.22rem); color: var(--muted); margin: .9rem auto 0; }
+
+.cine-arc { --arc-max: clamp(260px, 44vh, 440px); display: flex; justify-content: center; align-items: center; gap: clamp(7px, 1.1vw, 16px); margin-top: clamp(2.4rem, 6vh, 4.4rem); }
+.cine-arc figure { flex: none; margin: 0; height: var(--arc); aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+.cine-arc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cine-arc figure:nth-child(4) { --arc: var(--arc-max); }
+.cine-arc figure:nth-child(3), .cine-arc figure:nth-child(5) { --arc: calc(var(--arc-max) * .80); }
+.cine-arc figure:nth-child(2), .cine-arc figure:nth-child(6) { --arc: calc(var(--arc-max) * .60); }
+.cine-arc figure:nth-child(1), .cine-arc figure:nth-child(7) { --arc: calc(var(--arc-max) * .44); }
+.cine-selected-note { text-align: center; margin: clamp(2.4rem, 6vh, 4rem) auto 0; padding-inline: var(--gutter); color: var(--muted); font-size: .8rem; }
+
+/* Too narrow for a crescendo: one height, and the row becomes a scroller. */
+@media (max-width: 760px) {
+  .cine-arc { justify-content: flex-start; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--gutter); }
+  .cine-arc figure:nth-child(n) { --arc: min(52vh, 380px); scroll-snap-align: center; }
+}

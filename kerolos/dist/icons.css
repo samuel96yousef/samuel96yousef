@@ -1,0 +1,52 @@
+/* Lucide: one local SVG library, with optical offsets only for asymmetric shapes. */
+.ui-icon { display: block; width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.photo-open, .stack-card .photo-open { display: grid; place-items: center; place-content: normal; width: 44px; height: 44px; right: 16px; bottom: 16px; padding: 0; line-height: 1; border-radius: 50%; background: #faf8f2f2; color: var(--wine); box-shadow: 0 2px 10px #12201914; }
+.photo-open .ui-icon { width: 18px; height: 18px; transition: transform 280ms var(--ease-settle); }
+.stack-card .photo-open { transform-origin: bottom right; }
+.faq-list summary .faq-icon { width: 20px; height: 20px; flex-basis: 20px; display: grid; place-items: center; }
+.faq-icon .ui-icon { width: 20px; height: 20px; }
+.faq-icon [data-anm-accordion-icon-vertical] { transform: none; }
+.portfolio-open { min-height: 44px; align-items: center; gap: 16px; }
+.portfolio-open .ui-icon { width: 18px; height: 18px; }
+.close-button, .lightbox-style-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; }
+.close-button .ui-icon, .calendar-close .ui-icon { transition: transform 240ms var(--ease-settle); }
+.calendar-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; line-height: 1; }
+.date-trigger .ui-icon { width: 20px; height: 20px; stroke-width: 1.75; transition: transform 280ms var(--ease-settle); }
+.date-trigger[aria-expanded=true] .ui-icon { transform: translateY(-2px); }
+.stack-play, .stack-expand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.stack-play .ui-icon, .stack-expand .ui-icon { width: 16px; height: 16px; }
+/* A triangle's visual weight sits left of its box centre. */
+.stack-play[aria-pressed=true] .ui-icon { transform: translateX(1px); }
+.stack-play[aria-pressed=false] .ui-icon { transform: none; }
+.menu-toggle { position: relative; width: 44px; height: 44px; min-width: 44px; padding: 0; align-items: center; justify-content: center; border-radius: 50%; }
+.menu-toggle .ui-icon { position: absolute; width: 22px; height: 22px; transition: opacity 180ms, transform 280ms var(--ease-settle); }
+.menu-toggle .icon-close { opacity: 0; transform: rotate(-45deg) scale(.85); }
+.menu-toggle[aria-expanded=true] .icon-menu { opacity: 0; transform: rotate(45deg) scale(.85); }
+.menu-toggle[aria-expanded=true] .icon-close { opacity: 1; transform: none; }
+.button, .calendar-close, .close-button, .menu-toggle, .date-trigger, .stack-expand { transition: background-color 180ms, color 180ms, box-shadow 180ms, transform 220ms var(--ease-settle); }
+.button:active, .calendar-close:active, .close-button:active, .menu-toggle:active, .date-trigger:active, .stack-expand:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) {
+  .photo-button:hover .photo-open .ui-icon, .hero-image:hover .photo-open .ui-icon { transform: scale(1.12); }
+  .close-button:hover .ui-icon, .calendar-close:hover .ui-icon { transform: rotate(90deg); }
+  .menu-toggle:hover, .calendar-close:hover { background: #28272008; }
+}
+@media (hover: none) {
+  .photo-open, .stack-card .photo-open, .portfolio-open { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .portfolio-open { left: auto; right: 14px; bottom: 14px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; place-content: normal; border-radius: 50%; }
+  .portfolio-open > span:first-child { display: none; }
+  .header { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-icon, .menu-toggle .ui-icon, .photo-open .ui-icon, .close-button .ui-icon, .calendar-close .ui-icon, .date-trigger .ui-icon,
+  .button, .calendar-close, .close-button, .menu-toggle, .date-trigger, .stack-expand { transition: none; }
+  .button:active, .calendar-close:active, .close-button:active, .menu-toggle:active, .date-trigger:active, .stack-expand:active,
+  .photo-button:hover .photo-open .ui-icon, .hero-image:hover .photo-open .ui-icon, .close-button:hover .ui-icon, .calendar-close:hover .ui-icon { transform: none; }
+}
+html.reduced-motion .ui-icon, html.reduced-motion .button, html.reduced-motion .calendar-close, html.reduced-motion .close-button,
+html.reduced-motion .menu-toggle, html.reduced-motion .date-trigger, html.reduced-motion .stack-expand { transition: none !important; }
+html.reduced-motion .button:active, html.reduced-motion .calendar-close:active, html.reduced-motion .close-button:active,
+html.reduced-motion .menu-toggle:active, html.reduced-motion .date-trigger:active, html.reduced-motion .stack-expand:active,
+html.reduced-motion .photo-button:hover .photo-open .ui-icon, html.reduced-motion .hero-image:hover .photo-open .ui-icon,
+html.reduced-motion .close-button:hover .ui-icon, html.reduced-motion .calendar-close:hover .ui-icon { transform: none; }

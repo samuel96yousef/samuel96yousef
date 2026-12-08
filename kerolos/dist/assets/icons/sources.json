@@ -1,0 +1,48 @@
+[
+  {
+    "name": "plus",
+    "sha": "41f92bb93eb6626368d71c9884127bbcf7d3ccdf",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/plus.svg"
+  },
+  {
+    "name": "x",
+    "sha": "e31794349d3eecea1b3ae8e974b68bb8f4becda7",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/x.svg"
+  },
+  {
+    "name": "menu",
+    "sha": "0ec97458f92564242574b65de900afbfd7123715",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/menu.svg"
+  },
+  {
+    "name": "pause",
+    "sha": "ea5762fdbcccbf1f73bb2b46178bb1bafd1e373f",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/pause.svg"
+  },
+  {
+    "name": "play",
+    "sha": "199743ed2e546fdcef48f9ebbe4030e8f75c59c1",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/play.svg"
+  },
+  {
+    "name": "grid-2x2",
+    "sha": "097eb5c22baa6269361f431de8d6f82135da7495",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/grid-2x2.svg"
+  },
+  {
+    "name": "calendar-days",
+    "sha": "78c5420d4c5020d7db7f223495a88ea21fd2562d",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/calendar-days.svg"
+  },
+  {
+    "name": "check",
+    "sha": "5abe1527434e7b251bde0661f99af96178976d8c",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/check.svg"
+  },
+  {
+    "name": "chevron-down",
+    "sha": "e70d30b88399a721cd5d20d0d26756608cf8c42b",
+    "source": "https://github.com/lucide-icons/lucide/blob/main/icons/chevron-down.svg"
+  }
+]
+

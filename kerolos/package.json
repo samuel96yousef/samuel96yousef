@@ -1,0 +1,10 @@
+{
+  "name": "kerolos-website-checks",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/check-pages.cjs && node scripts/check-gallery.cjs && node scripts/check-photo-trail.cjs && node scripts/check-materials.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

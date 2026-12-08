@@ -1,0 +1,29 @@
+<section class="contact section-pad" id="kontakt" aria-labelledby="contact-title">
+      <div class="contact-copy"><h2 id="contact-title" data-anm-scroll-text-reveal data-anm-type="lines" data-reveal>Berätta om<br><em>er bröllopsdag.</em></h2><p>Var ska ni säga ja? Vad längtar ni efter?<br>Stort, litet eller inte helt bestämt – jag vill höra.</p><figure class="contact-preview"><img src="/assets/hands.jpg" width="1400" height="933" alt="Två händer möts framför en bröllopsklänning." loading="lazy"><figcaption>Referensbild</figcaption></figure></div>
+      <div class="form-wrap"><div class="demo-note"><strong>Skapa ett förfrågningsutkast</strong><p>Granska och ladda ned det ni fyller i. Inget skickas till Kerolos i den här förhandsversionen.</p></div>
+        <noscript><p>Aktivera JavaScript för att skapa ett förfrågningsutkast. Inga uppgifter skickas i den här förhandsversionen.</p></noscript><form id="inquiry-form">
+          <ol class="inquiry-progress" aria-label="Förfrågans steg" hidden><li aria-current="step">Er dag</li><li>Er känsla</li><li>Om er</li></ol>
+          <p id="inquiry-step-status" class="sr-only" role="status" aria-live="polite"></p>
+          <div class="inquiry-step-viewport">
+          <div class="inquiry-step" data-inquiry-step="0" aria-labelledby="day-step-title">
+            <h3 id="day-step-title" tabindex="-1">När och var?</h3><p class="step-intro">Det går bra att lämna öppet det ni inte har bestämt.</p>
+            <div class="form-row"><div class="field"><label for="date" id="date-label">Datum för bröllopet</label><input id="date" name="date" type="date" autocomplete="off"><button type="button" class="date-trigger" id="date-trigger" aria-haspopup="dialog" aria-controls="date-dialog" aria-expanded="false" aria-labelledby="date-label date-trigger-value" hidden><span id="date-trigger-value">Välj ett datum</span><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#calendar-days"></use></svg></button><p class="date-error" id="date-error" role="alert" hidden>Välj dagens datum eller ett framtida datum.</p><label class="checkbox-label date-unknown"><input type="checkbox" id="date-unknown" name="dateUnknown">Datumet är inte bestämt</label></div><div class="field"><label for="venue">Plats för bröllopet</label><input id="venue" name="venue" autocomplete="off" maxlength="180" placeholder="Stad eller lokal"></div></div>
+          </div>
+          <div class="inquiry-step" data-inquiry-step="1" aria-labelledby="feeling-step-title">
+            <h3 id="feeling-step-title" tabindex="-1">Vad längtar ni efter?</h3><p class="step-intro">Välj det som känns rätt. Det går alltid att ändra sig.</p>
+            <fieldset class="package-choice"><legend>Vilket paket känns rätt?</legend><div class="package-options"><label><input type="radio" name="package" value="Det lilla"><span>Det lilla</span></label><label><input type="radio" name="package" value="Berättelsen"><span>Berättelsen</span></label><label><input type="radio" name="package" value="Allt"><span>Allt</span></label><label><input type="radio" name="package" value="Hjälp oss välja" checked><span>Hjälp oss välja</span></label></div></fieldset>
+            <div class="field"><label for="style">Vilken bildstil gillar ni?</label><select id="style" name="style"><option value="En blandning">En fin blandning</option><option value="Dokumentärt">Dokumentärt – äkta ögonblick</option><option value="Editorial">Editorial – elegant och tidlöst</option><option value="Cinematiskt">Cinematiskt – varmt och stämningsfullt</option><option value="Inte bestämt">Vi vet inte riktigt än</option></select></div>
+            <details class="inquiry-details"><summary>Lägg till något om er dag (valfritt)</summary><div class="field"><label for="message">Det här är viktigt för oss</label><textarea id="message" name="message" autocomplete="off" rows="3" maxlength="3000" placeholder="Berätta gärna om fotograferingen. Undvik känsliga personuppgifter."></textarea></div></details>
+          </div>
+          <div class="inquiry-step" data-inquiry-step="2" aria-labelledby="contact-step-title">
+            <h3 id="contact-step-title" tabindex="-1">Vilka är ni?</h3><p class="step-intro">Lägg till de kontaktuppgifter ni vill ha i utkastet. Det går också att lämna dem tomma.</p>
+            <div class="form-row"><div class="field"><label for="names">Namn (valfritt)</label><input id="names" name="names" autocomplete="name" maxlength="120" placeholder="Vilka är ni?"></div><div class="field"><label for="email">E-postadress (valfritt)</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="180" placeholder="namn@exempel.se"></div></div>
+            <p class="privacy-note">Uppgifterna skickas inte till Kerolos. <a href="/integritet/">Så hanteras utkastet</a></p>
+          </div>
+          </div>
+          <div class="inquiry-actions"><button type="button" id="inquiry-back" class="text-link" hidden>Tillbaka</button><button type="button" id="inquiry-next" class="button button-burgundy" hidden>Fortsätt</button><button type="submit" disabled class="button button-burgundy form-submit">Granska utkastet</button></div>
+          <p class="inquiry-selection" id="inquiry-selection" hidden></p>
+          <div class="draft-storage"><label><input type="checkbox" id="remember-draft">Spara utkastet i den här fliken</label><p>Valfritt. Då finns det kvar när ni besöker de andra sidorna och kommer tillbaka. Använd ”Rensa utkastet” för att ta bort det. Webbläsaren kan återställa en fliksession.</p><button type="button" id="clear-draft">Rensa utkastet</button><p id="draft-storage-status" role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+    </section>

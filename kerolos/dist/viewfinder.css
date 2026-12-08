@@ -1,0 +1,22 @@
+/* Camera-native reveals, adapted from a supplied reference portfolio.
+   Each effect owns exactly one property, so none of it competes with the
+   existing scroll choreography in app.js:
+   focus pull -> filter, aperture iris -> clip-path, pointer drift -> transform. */
+
+/* The blur is the only expensive step; promote it for the tween, then release. */
+[data-focus-pull] img { will-change: filter; }
+[data-focus-pull].is-sharp img { will-change: auto; }
+
+/* Room to drift without ever exposing an edge. The hero frame already clips. */
+.hero-cinema [data-pointer-drift] { inset: -2.5%; }
+
+/* The iris opens from nothing, so the frame must not flash its own backdrop. */
+[data-iris] { background: transparent; }
+
+/* Without JavaScript, and whenever less motion is asked for, every frame is
+   simply itself: unblurred, unclipped, undisplaced. */
+@media (prefers-reduced-motion: reduce) {
+  [data-focus-pull] img { filter: none !important; will-change: auto; }
+  [data-iris] { clip-path: none !important; }
+  .hero-cinema [data-pointer-drift] { inset: 0; }
+}
