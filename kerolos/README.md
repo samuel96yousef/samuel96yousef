@@ -48,6 +48,16 @@ npm run build
 
 Låsta paketversioner finns i effects/package-lock.json. Den färdigbyggda effekten finns redan i dist/effects/.
 
+## React-öar
+
+Tre komponenter från inspirationsbiblioteket körs som React-öar i de statiska sidorna. Källan ligger i `effects/src/islands/` och byggs med samma `npm run build` i `effects/` som materialeffekterna. Byggsteget skriver `dist/effects/islands.js` och `dist/effects/islands.css`, där Tailwind bara täcker öarna och saknar grundstilar.
+
+- **Så går det till** (Om-sidan): kort som skalas av när man scrollar. Anpassad från useLayouts `stack-scroll-reveal`. Korten läses från `<article data-stack-card>` i `content/sections/journey.html`, och bilden anges med `data-image`.
+- **Album att bläddra i** (Bilder): en bokhylla med album som går att öppna och bläddra i. Anpassad från useLayouts `bookshelf`. Albumen skrivs som `<article data-book>` i `content/sections/albums.html`.
+- **Lupp i bildvisningen**: förstorar fotot där muspekaren är. Anpassad från Magic UI `Lens`. Bara för mus.
+
+Varje ö har en vanlig HTML-version som visas utan JavaScript. Den döljs visuellt först när ön har laddats, men skärmläsare kan fortfarande läsa den. Alla öar följer sajtens egen inställning för minskad rörelse. Licenserna (MIT) ligger i `effects/src/islands/LICENSE-*` och i `dist/effects/THIRD_PARTY_NOTICES.txt`.
+
 ## Funktionskontroller
 
 Grundkontrollen kräver bara Python:

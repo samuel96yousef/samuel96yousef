@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="/studio.css">
   <link rel="stylesheet" href="/viewfinder.css">
   <link rel="stylesheet" href="/cinema.css">
+  <link rel="stylesheet" href="/effects/islands.css">
   <script defer src="/vendor/gsap.min.js"></script>
   <script defer src="/vendor/ScrollTrigger.min.js"></script>
   <script defer src="/vendor/SplitText.min.js"></script>
@@ -46,6 +47,7 @@
   <script defer src="/viewfinder.js"></script>
   <script defer src="/gallery.js"></script>
   <script type="module" src="/effects/materials.js"></script>
+  <script type="module" src="/effects/islands.js"></script>
 </head>
 <body class="page-bilder">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -79,6 +81,59 @@
 <figure class="portfolio-item landscape" data-photo-id="lakeside" data-category="editorial" data-photo-style="Editorial"><button class="portfolio-photo" type="button" data-photo="lakeside" data-library-photo aria-label="Förstora: Ett ja vid vattnet"><img width="1400" height="933" src="/assets/lakeside.jpg" alt="Två blomsterdekorerade stolar på en gräsmatta vid en sjö." loading="lazy" decoding="async"><span class="portfolio-open" aria-hidden="true"><svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#plus"></use></svg></span></button><figcaption><span>Ett ja vid vattnet</span><span>Editorial</span></figcaption></figure></div>
       <div class="library-bottom"><span class="handwritten">Det ska kännas som ni.</span><a href="/kontakt/" class="text-link" id="library-cta">Berätta vad ni fastnade för</a></div>
     </section>
+
+<section class="albums section-pad" id="album" aria-labelledby="albums-title" data-island-scope>
+      <div class="section-heading"><div><h2 id="albums-title" data-anm-scroll-text-reveal data-anm-type="lines" data-reveal>Album att<br><em>bläddra i.</em></h2></div><p>Så kan en dag bli en bok. Dra ut ett album ur hyllan och vänd bladen.<br></p></div>
+      <div class="albums-list" data-island-fallback>
+        <article data-book id="album-havet" data-label="Strand" data-cloth="#5b2a2c" data-foil="#ead6a4" data-height="330" data-width="58">
+          <h3>Vid havet</h3>
+          <p data-book-blurb>Ett exempelalbum: en vigsel nära vattnet, från första blicken till kvällsljuset.</p>
+          <div data-book-pages>
+            <h4>Innan</h4>
+            <img src="/assets/hands.jpg" width="1400" height="933" alt="Två händer möts, med en bröllopsklänning och grönska i bakgrunden." loading="lazy" decoding="async">
+            <p>Det lugna innan allt börjar. Händer, tyg och ljuset genom fönstret.</p>
+            <h4>Vid vattnet</h4>
+            <img src="/assets/embrace.jpg" width="1300" height="1950" alt="Ett brudpar står nära varandra vid havet, med slöjan över stranden." loading="lazy" decoding="async">
+            <p>Vinden tar slöjan. Ingen regi, bara närhet.</p>
+            <h4>Firandet</h4>
+            <img src="/assets/vows.jpg" width="1300" height="868" alt="Ett nygift par firar tillsammans på en båt dekorerad med blommor." loading="lazy" decoding="async">
+            <p>Blommor på båten och ett skratt som hörs över hela viken.</p>
+          </div>
+        </article>
+        <article data-book id="album-sjon" data-label="Sjö" data-cloth="#2f4a3f" data-foil="#e6dcc2" data-height="300" data-width="52">
+          <h3>Sjön i kvällsljus</h3>
+          <p data-book-blurb>Ett exempelalbum: en liten vigsel vid en sjö, där detaljerna fick ta plats.</p>
+          <div data-book-pages>
+            <h4>Platsen</h4>
+            <img src="/assets/lakeside.jpg" width="1400" height="933" alt="Två blomsterdekorerade stolar på en gräsmatta vid en sjö." loading="lazy" decoding="async">
+            <p>Två stolar, en sjö och allt som behövs.</p>
+            <h4>Detaljerna</h4>
+            <img src="/assets/details.jpg" width="1300" height="868" alt="Blommor och mjukt tyg pryder en vigselbåge i naturligt ljus." loading="lazy" decoding="async">
+            <p>Blommorna någon valde med omsorg, i det ljus de var tänkta för.</p>
+            <h4>Ni två</h4>
+            <img src="/assets/couple.jpg" width="1300" height="867" alt="Ett brudpar delar ett varmt ögonblick bland träd och höstfärger." loading="lazy" decoding="async">
+            <p>Ett varmt ögonblick mellan träden när gästerna gått före.</p>
+          </div>
+        </article>
+        <article data-book id="album-dagen" data-label="Hela dagen" data-cloth="#3d3a52" data-foil="#efe4c8" data-height="345" data-width="64">
+          <h3>Hela dagen</h3>
+          <p data-book-blurb>Ett exempelalbum: från dukningen på förmiddagen till det sista gyllene ljuset.</p>
+          <div data-book-pages>
+            <h4>Dukat</h4>
+            <img src="/assets/table.jpg" width="1400" height="933" alt="Ett ljust bröllopsbord med blommor, glas och varsamt vald dukning." loading="lazy" decoding="async">
+            <p>Bordet väntar. Snart är varje stol fylld.</p>
+            <h4>Vigseln</h4>
+            <img src="/assets/moment.jpg" width="1300" height="1950" alt="En grönskande vigselplats med blomsterbåge och vita stolar." loading="lazy" decoding="async">
+            <p>Blomsterbågen, stolarna och tystnaden precis innan.</p>
+            <h4>Kvällen</h4>
+            <img src="/assets/hero.jpg" width="2000" height="1333" alt="Ett brudpar och en blomsterbukett i varmt, mjukt motljus." loading="lazy" decoding="async">
+            <p>Det sista gyllene ljuset. Dagen blir till kväll.</p>
+          </div>
+        </article>
+      </div>
+      <div data-island="bookshelf"></div>
+      <p class="prototype-note">Exempelalbum med referensbilder. Albumplanering ingår i paketet Allt.</p>
+    </section>
 </main>
   <footer class="footer section-side">
     <div class="footer-top"><span>Äkta ögonblick.<br>Vackert bevarade.</span><a href="/kontakt/" class="text-link">Planera er dag</a></div>
@@ -86,7 +141,7 @@
     <div class="footer-bottom"><span>© <span id="year">2026</span> Kerolos Photography</span><div class="site-legal-links"><a href="/integritet/">Integritet</a><a href="/kakor/">Kakor</a><a href="/villkor/">Villkor</a><button type="button" data-info="concept">Om förhandsversionen</button><a href="/credits.html">Bildkällor</a><button type="button" id="motion-toggle" aria-pressed="false">Minska rörelse</button></div></div>
   </footer>
 
-  <dialog id="lightbox" class="lightbox" aria-label="Bildvisning" data-lenis-prevent><div class="lightbox-top"><span id="lightbox-count"></span><button type="button" class="close-button" data-close="lightbox" aria-label="Stäng bildvisningen">Stäng <svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#x"></use></svg></button></div><div class="lightbox-visual" id="lightbox-visual"><img width="1300" height="1950" id="lightbox-image" src="/assets/embrace.jpg" alt=""><div class="photo-loading" aria-hidden="true" hidden></div><div id="photo-error" role="status" hidden><p>Bilden kunde inte laddas.</p><button type="button" id="photo-retry">Försök igen</button></div></div><div class="lightbox-thumbnails" id="lightbox-thumbnails" role="group" aria-label="Välj bild" hidden></div><div class="lightbox-bottom"><button type="button" id="photo-prev">Föregående</button><div class="lightbox-description" aria-live="polite"><span id="lightbox-style" class="eyebrow"></span><p id="lightbox-caption"></p></div><button type="button" id="photo-next">Nästa</button></div><button class="lightbox-style-cta" id="choose-photo-style" type="button">Välj den här bildstilen <svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#plus"></use></svg></button></dialog>
+  <dialog id="lightbox" class="lightbox" aria-label="Bildvisning" data-lenis-prevent><div class="lightbox-top"><span id="lightbox-count"></span><button type="button" class="close-button" data-close="lightbox" aria-label="Stäng bildvisningen">Stäng <svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#x"></use></svg></button></div><div class="lightbox-visual" id="lightbox-visual"><img width="1300" height="1950" id="lightbox-image" src="/assets/embrace.jpg" alt=""><div class="photo-loading" aria-hidden="true" hidden></div><div id="photo-error" role="status" hidden><p>Bilden kunde inte laddas.</p><button type="button" id="photo-retry">Försök igen</button></div><div data-island="lens"></div></div><div class="lightbox-thumbnails" id="lightbox-thumbnails" role="group" aria-label="Välj bild" hidden></div><div class="lightbox-bottom"><button type="button" id="photo-prev">Föregående</button><div class="lightbox-description" aria-live="polite"><span id="lightbox-style" class="eyebrow"></span><p id="lightbox-caption"></p></div><button type="button" id="photo-next">Nästa</button></div><button class="lightbox-style-cta" id="choose-photo-style" type="button">Välj den här bildstilen <svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#plus"></use></svg></button></dialog>
 
   <dialog id="info-dialog" class="content-dialog" aria-labelledby="info-title" data-lenis-prevent><button type="button" class="close-button" data-close="info-dialog" aria-label="Stäng informationen">Stäng <svg class="ui-icon " viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/lucide.svg#x"></use></svg></button><span class="eyebrow">Kerolos Photography</span><h2 id="info-title"></h2><div id="info-body"></div></dialog>
 

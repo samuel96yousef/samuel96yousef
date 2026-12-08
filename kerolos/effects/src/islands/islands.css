@@ -1,0 +1,18 @@
+/* Tailwind for the React islands only. No preflight: the site's own base styles stay in charge.
+   Utilities are !important so the site's element selectors (h3, p, img…) cannot override them. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+@source "./";
+@source not "../../node_modules";
+
+/* While an island is mounted, its static fallback stays readable to screen readers but not on screen. */
+.is-enhanced [data-island-fallback] {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+[data-island] { position: relative; }
+.lightbox-visual > [data-island] { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.lightbox-visual > [data-island] > * { pointer-events: auto; }
+.album-pages img { display: block; width: 100%; height: auto; max-height: 15rem; object-fit: cover; break-inside: avoid; margin: 0 0 .75rem; border-radius: 2px; }
+.album-pages h4 { break-after: avoid; font-family: Georgia, serif; font-size: 1.05rem; margin: 0 0 .5rem; }
+.album-pages p { margin: 0 0 1rem; font-size: .9rem; line-height: 1.55; }

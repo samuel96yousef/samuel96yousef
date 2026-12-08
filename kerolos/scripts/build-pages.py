@@ -11,7 +11,7 @@ def read(path): return (ROOT / 'content' / path).read_text()
 
 PAGES = {
     '': ('Kerolos — Bröllopsfotografi med känsla', 'Bröllopsfotografi av Kerolos. Upptäck bilderna och hitta ett upplägg för er dag.', ['hero', 'stories', 'intro', 'package-teaser', 'interlude'], ['gallery', 'stack', 'photo-trail'], ['lightbox']),
-    'bilder': ('Bildbibliotek — Kerolos', 'Utforska dokumentära, editoriala och cinematiska referensbilder för Kerolos fotografi.', ['library'], ['gallery'], ['lightbox']),
+    'bilder': ('Bildbibliotek — Kerolos', 'Utforska dokumentära, editoriala och cinematiska referensbilder för Kerolos fotografi.', ['library', 'albums'], ['gallery'], ['lightbox']),
     'om': ('Om Kerolos — Bröllopsfotografi', 'Lär känna tanken bakom Kerolos bröllopsfotografi och vägen från första samtal till färdiga bilder.', ['about', 'journey', 'page-cta'], [], []),
     'paket': ('Bröllopspaket — Kerolos', 'Jämför exempelpaket för fyra, åtta eller tolv timmars bröllopsfotografering.', ['packages', 'faq'], ['packages'], []),
     'kontakt': ('Planera er bröllopsdag — Kerolos', 'Välj datum, paket och bildstil. Granska och ladda ned ett förfrågningsutkast.', ['contact'], ['inquiry', 'experience', 'calendar'], ['date-dialog', 'inquiry-dialog']),
@@ -21,7 +21,7 @@ PAGES = {
     'villkor': ('Om förhandsversionen och bokning — Kerolos', 'Vad förhandsversionen gör och vad som behöver bekräftas inför en riktig bokning.', ['terms'], [], []),
 }
 
-CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio', 'viewfinder', 'cinema']
+CSS = ['assets/fonts', 'vendor/lenis', 'style', 'gallery', 'refinements', 'annnimate', 'stack', 'packages', 'calendar', 'materials', 'pages', 'polish', 'landing', 'icons', 'depth', 'photo-trail', 'studio', 'viewfinder', 'cinema', 'effects/islands']
 COMMON_JS = ['vendor/gsap.min', 'vendor/ScrollTrigger.min', 'vendor/SplitText.min', 'vendor/lenis.min', 'routes', 'app', 'annnimate', 'viewfinder']
 ROUTES = {'bildbibliotek': '/bilder/', 'om': '/om/', 'paket': '/paket/', 'kontakt': '/kontakt/'}
 PACKAGE_KEYS = {'Det lilla': 'det-lilla', 'Berättelsen': 'berattelsen', 'Allt': 'allt'}
@@ -72,6 +72,7 @@ for slug, (title, description, sections, scripts, dialogs) in PAGES.items():
 {styles}
 {js}
   <script type="module" src="/effects/materials.js"></script>
+  <script type="module" src="/effects/islands.js"></script>
 </head>
 <body class="page-{slug or 'home'}">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
