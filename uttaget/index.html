@@ -3,601 +3,718 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uttåget</title>
-<meta name="claude:search" content="Interaktiv lektionssida för söndagsskolan om Mose och uttåget ur Egypten, för årskurs 5–6 i en koptisk-ortodox församling. Sju numrerade stationer med scener som spelas upp när man bläddrar, arabiska repliker med svensk översättning, de tio budorden på två tavlor och en andningsbön med en cirkel att andas efter. Liknar en scrollad lektionsguide eller en station-för-station-berättelse.">
+<title>Resan ut ur Egypten</title>
+<meta name="claude:search" content="Lektionsguide för söndagsskolan om Mose, byggd som en resa: en väg löper nedför sidan med nio hållplatser, från Josef i Egypten till de tio budorden på Sinai. Karta över sträckan överst, en illustrerad vy per hållplats, arabiska repliker med svensk översättning. För årskurs 5–6 i en koptisk-ortodox församling, lördag 12 december.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* Lektionssida: en spalt, klibbig stationsrad överst, en station i taget nedåt. */
+/* En väg löper nedför sidan. Nio hållplatser sitter på den, i den ordning Mose levde dem. */
 :root{
-  --ink:#1A0F0A;         /* djupt varmt brunt, sidans botten */
-  --ink-2:#251710;       /* sektionsyta */
-  --card:#362116;        /* kort */
-  --sand:#F2E3CB;        /* text */
-  --sand-dim:#C4AC8E;    /* avtonad text */
-  --gold:#DDAE55;        /* accent: siffror, understrykning */
-  --clay:#B45A3C;        /* varm markering */
-  --sea:#39637F;         /* havet */
-  --line:rgba(221,174,85,.26);
+  --night:#141B33;      /* sidans botten: ökennatt */
+  --night-2:#1C2746;    /* upphöjd yta */
+  --paper:#F2E8D3;      /* text */
+  --dim:#9BA4C2;        /* avtonad text */
+  --sun:#E8A33D;        /* accent: hållplatsernas nummer */
+  --sea:#2E8089;        /* Röda havet */
+  --blood:#A8392E;      /* blodet, plågorna */
+  --road:#C9A96B;       /* vägbanan */
+  --road-dark:#5A4A2E;  /* vägen som ligger kvar bakom oss */
+  --line:rgba(232,163,61,.24);
   --display:"Baloo Bhaijaan 2","Trebuchet MS",system-ui,sans-serif;
-  --body:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;
-  --wrap:min(760px,100% - 2rem);
+  --body:"Source Sans 3","Baloo Bhaijaan 2","Segoe UI",system-ui,sans-serif;
+  --gutter:84px;
+  --wrap:min(860px,100% - 2rem);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{
-  background:var(--ink);color:var(--sand);font-family:var(--body);
-  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-}
-.ar{font-family:var(--display);direction:rtl;unicode-bidi:isolate;text-align:right}
-h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;margin:0}
-a{color:var(--gold)}
-:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:4px}
-
-/* ---------- topp ---------- */
-header{
-  position:sticky;top:0;z-index:40;background:rgba(26,15,10,.94);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
-}
-.masthead{width:var(--wrap);margin:0 auto;display:flex;align-items:baseline;
-  justify-content:space-between;gap:1rem;padding:.6rem 0 .45rem}
-.masthead h1{font-size:1.25rem;letter-spacing:.01em}
-.masthead .ar{font-size:1.05rem;color:var(--gold)}
-nav{overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-.steps{width:var(--wrap);margin:0 auto;display:flex;gap:.1rem;padding:0 0 .55rem;list-style:none}
-.steps li{flex:0 0 auto}
-.steps button{
-  background:none;border:0;cursor:pointer;color:var(--sand-dim);font-family:var(--body);
-  font-size:.72rem;padding:.15rem .5rem;display:flex;flex-direction:column;
-  align-items:center;gap:.26rem;white-space:nowrap;
-}
-.steps .dot{
-  width:1.65rem;height:1.65rem;border-radius:50%;display:grid;place-items:center;
-  border:1.5px solid var(--line);font-family:var(--display);font-weight:700;
-  font-size:.82rem;color:var(--sand-dim);background:var(--ink-2);transition:.22s;
-}
-.steps button[aria-current="true"]{color:var(--sand)}
-.steps button[aria-current="true"] .dot{
-  border-color:var(--gold);color:var(--ink);background:var(--gold);
-  box-shadow:0 0 0 4px rgba(221,174,85,.16);
-}
-.steps button:hover .dot{border-color:var(--gold);color:var(--sand)}
-
-/* ---------- intro ---------- */
-.intro{width:var(--wrap);margin:0 auto;padding:2.4rem 0 1rem}
-.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
-.intro h2{font-size:clamp(2rem,7vw,3rem);line-height:1.08}
-.intro .ar-big{font-family:var(--display);direction:rtl;text-align:right;font-size:clamp(1.2rem,4.5vw,1.6rem);color:var(--gold);margin:.5rem 0 0}
-.lead{color:var(--sand-dim);max-width:62ch;margin:1rem 0 0}
-.facts{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.3rem 0 0;padding:0;list-style:none}
-.facts li{border:1px solid var(--line);border-radius:999px;padding:.25rem .75rem;font-size:.82rem;color:var(--sand-dim)}
-.facts b{color:var(--sand);font-weight:600}
-
-/* ---------- station ---------- */
-.station{width:var(--wrap);margin:0 auto;padding:2.6rem 0 1rem;scroll-margin-top:5.5rem}
-.st-head{display:flex;align-items:center;gap:.85rem;margin:0 0 .25rem}
-.num{
-  flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;
-  background:var(--clay);color:#fff;font-family:var(--display);font-weight:800;font-size:1.25rem;
-  box-shadow:0 0 0 5px rgba(180,90,60,.17);
-}
-.st-head h3{font-size:clamp(1.5rem,5.5vw,2.1rem)}
-.st-sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:.75rem;margin:.1rem 0 1.1rem;padding-inline-start:3.45rem}
-.st-sub .ar{font-size:1.1rem;color:var(--gold)}
-.min{font-size:.76rem;color:var(--sand-dim);border:1px solid var(--line);border-radius:999px;padding:.1rem .55rem}
-
-figure{margin:0 0 1.1rem}
-.scene{
-  width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
-  border:1px solid var(--line);background:var(--ink-2);display:block;
-}
-figcaption{font-size:.82rem;color:var(--sand-dim);margin:.5rem 0 0;text-align:center}
-
-.say{
-  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
-  border-radius:12px;padding:1rem 1.1rem;margin:0 0 1rem;
-}
-.say .ar{font-size:1.18rem;line-height:1.85;margin:0 0 .5rem;color:var(--sand)}
-.say p.sv{margin:0;color:var(--sand-dim)}
-.say .ref{display:block;margin-top:.5rem;font-size:.78rem;color:var(--gold)}
-
-.do{margin:0 0 1rem;padding:0;list-style:none;counter-reset:d}
-.do[start="3"]{counter-reset:d 2}
-.do[start="4"]{counter-reset:d 3}
-.do li{counter-increment:d;position:relative;padding-inline-start:2.1rem;margin:0 0 .55rem}
-.do li::before{
-  content:counter(d);position:absolute;inset-inline-start:0;top:.1rem;
-  width:1.45rem;height:1.45rem;border-radius:50%;display:grid;place-items:center;
-  background:rgba(221,174,85,.14);color:var(--gold);font-family:var(--display);
-  font-weight:700;font-size:.8rem;
-}
-
-details.why{border:1px solid var(--line);border-radius:12px;background:var(--ink-2);margin:0 0 1rem}
-details.why summary{
-  cursor:pointer;list-style:none;padding:.65rem 1rem;font-weight:700;color:var(--gold);
-  font-family:var(--display);display:flex;align-items:center;gap:.5rem;
-}
-details.why summary::-webkit-details-marker{display:none}
-details.why summary::after{content:"+";margin-inline-start:auto;font-size:1.2rem;line-height:1}
-details.why[open] summary::after{content:"–"}
-details.why .inner{padding:0 1rem 1rem;color:var(--sand-dim)}
-details.why .inner p{margin:0 0 .6rem}
-details.why .inner p:last-child{margin:0}
-
-.takeaway{
-  text-align:center;font-family:var(--display);font-weight:700;
-  font-size:clamp(1.05rem,3.6vw,1.3rem);color:var(--sand);
-  border-top:1px solid var(--line);margin:1.4rem 0 0;padding:1.3rem 0 0;
-}
-.takeaway .ar{display:block;color:var(--gold);font-size:1.05em;margin:0 0 .3rem;text-align:center;direction:rtl}
-
-/* ---------- budorden ---------- */
-.tablets{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:0 0 1rem}
-@media(max-width:560px){.tablets{grid-template-columns:1fr}}
-.tablet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
-.tablet h4{margin:0 0 .15rem;font-family:var(--display);font-size:1.05rem}
-.tablet .ar{font-size:1rem;color:var(--gold);margin:0 0 .7rem}
-.tablet ol{margin:0;padding-inline-start:1.25rem;font-size:.92rem}
-.tablet li{margin:0 0 .5rem}
-.tablet li .ar{font-size:1rem;color:var(--sand);margin:0;line-height:1.7}
-.tablet li span{color:var(--sand-dim);font-size:.86rem}
-
-/* ---------- typologi ---------- */
-.types{width:var(--wrap);margin:0 auto;padding:1rem 0 0}
-.type-row{
-  display:flex;align-items:center;gap:.7rem;background:var(--ink-2);
-  border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin:0 0 .6rem;
-}
-.type-row .from,.type-row .to{flex:1;min-width:0}
-.type-row .to{text-align:right}
-.type-row .ar{font-size:1rem;color:var(--gold);margin:0}
-.type-row .to .ar{text-align:left;direction:rtl}
-.type-row small{color:var(--sand-dim);display:block;font-size:.84rem}
-.arrow{flex:0 0 auto;color:var(--clay);font-size:1.3rem;line-height:1}
-
-/* ---------- andning ---------- */
-.breath-wrap{display:flex;flex-direction:column;align-items:center;gap:1rem;margin:0 0 1rem}
-.breath{
-  width:min(260px,70vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 45%,rgba(221,174,85,.3),rgba(221,174,85,.05) 70%);
-  border:1.5px solid var(--line);text-align:center;padding:1.5rem;transform:scale(.82);
-  transition:transform 4s cubic-bezier(.4,0,.3,1);
-}
-.breath.in{transform:scale(1)}
-.breath .ar{font-size:1.15rem;color:var(--sand);margin:0 0 .3rem;text-align:center;direction:rtl}
-.breath .sv{font-size:.9rem;color:var(--sand-dim)}
-.breath-ctl{display:flex;align-items:center;gap:1rem}
-button.go{
-  background:var(--gold);color:var(--ink);border:0;border-radius:999px;cursor:pointer;
-  font-family:var(--display);font-weight:800;font-size:1rem;padding:.55rem 1.5rem;
-}
-button.go:hover{filter:brightness(1.08)}
-.count{color:var(--sand-dim);font-size:.88rem;font-variant-numeric:tabular-nums}
-
-/* ---------- avslutande block ---------- */
-.block{width:var(--wrap);margin:0 auto;padding:2.4rem 0 0}
-.block h3{font-size:1.35rem;margin:0 0 .9rem}
-.panel{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 .8rem}
-.panel h4{margin:0 0 .35rem;font-family:var(--display);font-size:1.02rem;color:var(--gold)}
-.panel p{margin:0;color:var(--sand-dim);font-size:.95rem}
-.panel .ar{color:var(--sand);font-size:1.05rem;margin:.4rem 0 .2rem}
-
-.check{list-style:none;margin:0;padding:0}
-.check li{margin:0 0 .4rem}
-.check label{display:flex;gap:.65rem;align-items:flex-start;cursor:pointer;font-size:.95rem}
-.check input{appearance:none;flex:0 0 auto;width:1.15rem;height:1.15rem;margin-top:.22rem;
-  border:1.5px solid var(--line);border-radius:5px;background:var(--card);cursor:pointer;display:grid;place-items:center}
-.check input:checked{background:var(--gold);border-color:var(--gold)}
-.check input:checked::after{content:"✓";color:var(--ink);font-size:.8rem;font-weight:700}
-.check input:checked + span{color:var(--sand-dim);text-decoration:line-through}
-
-.cut{margin:0;padding:0;list-style:none;counter-reset:c}
-.cut li{counter-increment:c;padding-inline-start:2rem;position:relative;margin:0 0 .5rem;font-size:.95rem}
-.cut li::before{content:"✂ " counter(c);position:absolute;inset-inline-start:0;color:var(--clay);font-size:.78rem;top:.2rem}
-.keep li::before{content:"★";color:var(--gold);font-size:.9rem}
-
-footer{width:var(--wrap);margin:0 auto;padding:2.6rem 0 3rem;color:var(--sand-dim);font-size:.85rem;border-top:1px solid var(--line);margin-top:2.6rem}
-footer p{margin:0 0 .4rem}
-
-@media (prefers-reduced-motion:reduce){
-  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
-  html{scroll-behavior:auto}
-}
 html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--night);color:var(--paper);
+  font-family:var(--body);font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;line-height:1.12}
+p{margin:0 0 .85rem}
+.ar{font-family:var(--display);direction:rtl;unicode-bidi:isolate;text-align:right;margin:0}
+:focus-visible{outline:2.5px solid var(--sun);outline-offset:3px;border-radius:4px}
+
+/* ====== topprad ====== */
+header{position:sticky;top:0;z-index:50;background:rgba(20,27,51,.95);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:1rem;padding:.55rem 0}
+.bar h2{font-size:1.1rem;white-space:nowrap}
+.bar .ar{font-size:1rem;color:var(--sun)}
+.bar .spacer{flex:1}
+.bar .where{font-size:.8rem;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.minimap{width:var(--wrap);margin:0 auto;display:block;padding:0 0 .5rem}
+.minimap svg{display:block;width:100%;height:26px;overflow:visible}
+
+/* ====== ingress ====== */
+.top{width:var(--wrap);margin:0 auto;padding:2.5rem 0 0}
+.eyebrow{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);margin:0 0 .75rem}
+.top h1{font-size:clamp(2.1rem,7.5vw,3.4rem)}
+.top .ar-lede{font-size:clamp(1.15rem,4.4vw,1.55rem);color:var(--sun);margin:.55rem 0 0;max-width:min(100%,640px)}
+.top .lede{max-width:60ch;color:var(--dim);margin:1.1rem 0 0;font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.4rem 0 0;padding:0;list-style:none}
+.meta li{border:1px solid var(--line);border-radius:999px;padding:.22rem .8rem;font-size:.84rem;color:var(--dim)}
+.meta b{color:var(--paper);font-weight:600}
+
+/* ====== kartan ====== */
+.mapbox{width:var(--wrap);margin:2.2rem auto 0;border:1px solid var(--line);border-radius:16px;
+  background:var(--night-2);padding:1rem 1rem .6rem;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox figcaption{font-size:.82rem;color:var(--dim);text-align:center;margin:.55rem 0 .3rem}
+
+/* ====== vägen ====== */
+.route{width:var(--wrap);margin:2.6rem auto 0;position:relative;padding-left:var(--gutter)}
+.road{position:absolute;left:0;top:0;bottom:0;width:var(--gutter);pointer-events:none}
+.road .asphalt{position:absolute;left:20px;top:0;bottom:0;width:42px;background:var(--road-dark);
+  border-left:2px solid rgba(201,169,107,.35);border-right:2px solid rgba(201,169,107,.35);border-radius:3px}
+.road .done{position:absolute;left:20px;top:0;width:42px;height:0;background:var(--road);border-radius:3px}
+.road .dashes{position:absolute;left:40px;top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(to bottom,rgba(242,232,211,.6) 0 13px,transparent 13px 31px)}
+.road .trav{position:absolute;left:28px;top:0;width:26px;height:26px;margin-top:-13px;z-index:2;
+  transition:top .12s linear}
+.road .trav svg{display:block;width:26px;height:26px}
+
+.stop{position:relative;padding:0 0 3rem;scroll-margin-top:6.5rem}
+.pin{position:absolute;left:calc(-1 * var(--gutter) + 13px);top:.1rem;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;background:var(--night);border:2.5px solid var(--road-dark);
+  color:var(--dim);font-family:var(--display);font-weight:800;font-size:1.4rem;z-index:3;transition:.25s}
+.stop.reached .pin{border-color:var(--sun);color:var(--night);background:var(--sun)}
+
+.stop h3{font-size:clamp(1.45rem,5vw,2rem)}
+.stophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin:0 0 1rem}
+.stophead .ar{font-size:1.12rem;color:var(--sun)}
+.stophead .mins{font-size:.76rem;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:.08rem .55rem;font-variant-numeric:tabular-nums}
+
+/* vyerna */
+.view{margin:0 0 1.2rem;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--night-2)}
+.view svg{display:block;width:100%;height:auto}
+.wide{margin-left:calc(-1 * var(--gutter))}
+
+/* textdelar */
+.tell{font-size:1.06rem}
+.tell em{color:var(--paper)}
+.act{margin:1rem 0 1.1rem;padding:0 0 0 1.1rem;list-style:none;border-left:2px solid var(--line)}
+.act li{margin:0 0 .5rem;font-size:.99rem}
+.act li b{color:var(--sun);font-weight:600}
+.act li:last-child{margin:0}
+
+blockquote{margin:0 0 1.1rem;padding:.95rem 1.1rem;background:var(--night-2);
+  border:1px solid var(--line);border-left:3px solid var(--sun);border-radius:12px}
+blockquote .ar{font-size:1.2rem;line-height:1.9;margin:0 0 .45rem}
+blockquote p{margin:0;color:var(--dim)}
+blockquote cite{display:block;margin-top:.5rem;font-size:.78rem;color:var(--sun);font-style:normal}
+
+.pin-note{display:block;border-top:1px solid var(--line);margin:1.3rem 0 0;padding:1rem 0 0;
+  font-family:var(--display);font-weight:700;font-size:1.1rem}
+.pin-note .ar{display:inline;color:var(--sun)}
+
+/* budorden */
+.tablets{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:0 0 1.2rem}
+.tablet{background:var(--night-2);border:1px solid var(--line);border-radius:0 0 12px 12px;
+  border-top:3px solid var(--sun);padding:1rem}
+.tablet h4{font-size:1rem;margin:0 0 .1rem}
+.tablet > .ar{font-size:.98rem;color:var(--sun);margin:0 0 .75rem}
+.tablet ol{margin:0;padding:0;list-style:none;counter-reset:cmd}
+.tablet li{counter-increment:cmd;display:grid;grid-template-columns:1.6rem 1fr;gap:.1rem .5rem;margin:0 0 .6rem}
+.tablet li::before{content:counter(cmd);grid-row:span 2;font-family:var(--display);font-weight:700;
+  color:var(--sun);font-size:.95rem;opacity:.8;font-variant-numeric:tabular-nums}
+.tablet li .ar{font-size:1.02rem;line-height:1.65}
+.tablet li span{font-size:.87rem;color:var(--dim)}
+
+/* avslutande block */
+.block{width:var(--wrap);margin:0 auto;padding:2.2rem 0 0}
+.block h3{font-size:1.3rem;margin:0 0 .9rem}
+.card{background:var(--night-2);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;margin:0 0 .7rem}
+.card h4{font-size:1rem;color:var(--sun);margin:0 0 .3rem}
+.card p{margin:0 0 .5rem;color:var(--dim);font-size:.97rem}
+.card p:last-child{margin:0}
+.card .ar{color:var(--paper);font-size:1.08rem;margin:.5rem 0 .35rem}
+
+.prep{list-style:none;margin:0;padding:0;columns:2;column-gap:1.6rem}
+.prep li{break-inside:avoid;margin:0 0 .45rem}
+.prep label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.prep input{appearance:none;flex:0 0 auto;width:1.1rem;height:1.1rem;margin-top:.24rem;border:1.5px solid var(--line);
+  border-radius:4px;background:var(--night);display:grid;place-items:center;cursor:pointer}
+.prep input:checked{background:var(--sun);border-color:var(--sun)}
+.prep input:checked::after{content:"✓";color:var(--night);font-size:.78rem;font-weight:700;line-height:1}
+.prep input:checked + span{color:var(--dim);text-decoration:line-through}
+
+.trim{margin:0;padding:0;list-style:none}
+.trim li{display:grid;grid-template-columns:auto 1fr;gap:.55rem;margin:0 0 .45rem;font-size:.96rem;color:var(--dim)}
+.trim li b{color:var(--paper);font-weight:600}
+.trim .mark{font-family:var(--display);font-weight:700;color:var(--blood);font-size:.85rem}
+.keep .mark{color:var(--sun)}
+
+footer{width:var(--wrap);margin:3rem auto 0;border-top:1px solid var(--line);
+  padding:1.6rem 0 3.5rem;color:var(--dim);font-size:.88rem}
+footer b{color:var(--paper)}
+footer .ar{display:inline;color:var(--paper)}
+
+@media(max-width:620px){
+  :root{--gutter:58px}
+  .pin{left:calc(-1 * var(--gutter) + 6px);width:44px;height:44px;font-size:1.1rem;border-width:2px}
+  .road .asphalt,.road .done{left:12px;width:32px}
+  .road .dashes{left:27px}
+  .road .trav{left:18px}
+  .tablets{grid-template-columns:1fr}
+  .prep{columns:1}
+  .bar h2{font-size:1rem}
+  .bar .ar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="masthead">
-    <h1>Uttåget</h1>
-    <span class="ar">موسى والوصايا العشر</span>
+  <div class="bar">
+    <h2>Resan ut ur Egypten</h2>
+    <span class="ar">موسى كليم الله</span>
+    <span class="spacer"></span>
+    <span class="where" id="where">Hållplats 1 av 9</span>
   </div>
-  <nav aria-label="Stationer">
-    <ul class="steps" id="steps"></ul>
-  </nav>
+  <div class="minimap" aria-hidden="true">
+    <svg viewBox="0 0 900 26" preserveAspectRatio="none">
+      <line x1="8" y1="13" x2="892" y2="13" stroke="#5A4A2E" stroke-width="3" stroke-linecap="round"/>
+      <line id="mmDone" x1="8" y1="13" x2="8" y2="13" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>
+      <g id="mmDots"></g>
+    </svg>
+  </div>
 </header>
 
 <main>
 
-<section class="intro" id="start">
-  <p class="kicker">Lördag 12 december · 27 min</p>
-  <h2>Rummet är Egypten. Vi ska ut härifrån.</h2>
-  <p class="ar-big">الأوضة دي مش أوضة النهارده. دي مصر. وإحنا هنخرج منها</p>
-  <p class="lead">Fyra stationer runt rummet, medsols, så att barnen aldrig korsar sitt eget spår. Mitt i det högljudda landar ett lugn: en andningsbön de kan använda på tisdag. De ska gå hem och veta att Gud räddade först och gav buden sedan.</p>
-  <ul class="facts">
-    <li><b>Årskurs 5–6</b> · Sankta Justina och Cyprianus</li>
-    <li>Läs: <b>2 Mos. 20:1–17</b>, bakgrund i kap. 3 och 14</li>
-    <li>Mål: <b>koppla budorden till kärlek till Gud och nästan</b></li>
+<section class="top">
+  <p class="eyebrow">Lördag 12 december · årskurs 5–6 · 34 min</p>
+  <h1>Nio hållplatser från Nilen till berget</h1>
+  <p class="ar ar-lede">من النيل إلى الجبل · تسع محطات</p>
+  <p class="lede">Förra veckan slutade vi med Josef som härskare i Egypten och hämtade sin familj dit. Sjuttio personer. I dag börjar vi på samma plats, fyrahundra år senare, när familjen har blivit ett folk och folket har blivit slavar. Lektionen går vägen hela sträckan: en hållplats i taget, framåt, utan att gå tillbaka.</p>
+  <ul class="meta">
+    <li>Läs: <b>2 Mos. 20:1–17</b>, bakgrund i kap. 2–3 och 14</li>
+    <li>Mål: <b>Gud räddade först, buden kom efteråt</b></li>
+    <li>Med hem: <b>2 Mos. 14:14</b></li>
   </ul>
 </section>
 
-<section class="station" id="s1" data-step="1" data-label="Ljuset">
-  <div class="st-head"><span class="num">1</span><h3>Ljuset och frågan</h3></div>
-  <div class="st-sub"><span class="ar">النور والسؤال</span><span class="min">3 min</span></div>
-  <figure>
-    <svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Ett tänt ljus mitt i en ring av barn">
-      <rect width="320" height="180" fill="#251710"/>
-      <g opacity=".55">
-        <circle cx="70" cy="128" r="7" fill="#5C4030"/><circle cx="103" cy="143" r="7" fill="#5C4030"/>
-        <circle cx="160" cy="149" r="7" fill="#5C4030"/><circle cx="217" cy="143" r="7" fill="#5C4030"/>
-        <circle cx="250" cy="128" r="7" fill="#5C4030"/>
-      </g>
-      <ellipse cx="160" cy="112" rx="86" ry="22" fill="#DDAE55" opacity=".09"/>
-      <rect x="152" y="74" width="16" height="42" rx="3" fill="#F2E3CB"/>
-      <rect x="152" y="74" width="16" height="42" rx="3" fill="#B45A3C" opacity=".18"/>
-      <path d="M160 48c7 10 10 15 10 21a10 10 0 1 1-20 0c0-6 3-11 10-21z" fill="#DDAE55"/>
-      <path d="M160 58c3.4 5.2 5 7.8 5 10.9a5 5 0 1 1-10 0c0-3.1 1.6-5.7 5-10.9z" fill="#FFF0CF"/>
-    </svg>
-    <figcaption>Tänd ljuset innan du säger något. Vänta tills det blir tyst av sig självt.</figcaption>
-  </figure>
-  <ol class="do">
-    <li>Rundan: ett ord var om veckan, något bra och något svårt. Du börjar, kort. Säg inget om det någon berättar — nicka och gå vidare. Två minuter.</li>
-    <li>Lägg fickguiden ifrån dig och <b>res dig upp</b>. Det är signalen att i dag är annorlunda.</li>
-    <li>Peka ut de fyra hörnen snabbt, så att de hinner vända på huvudet. ”Fyra stationer. Och vi börjar med att ta av oss skorna.”</li>
-    <li>Någon frågar varför. Svara inte än: ”Du får veta om tjugo sekunder.” Gå mot station 1.</li>
-  </ol>
-  <p class="takeaway">I dag sitter vi inte still. Vi ska gå.</p>
-</section>
+<figure class="mapbox">
+  <svg viewBox="0 0 860 300" role="img" aria-label="Karta över sträckan från Nildeltat genom Röda havet till berget Sinai, med nio hållplatser utsatta">
+    <defs>
+      <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="1.4" cy="1.4" r="1.1" fill="#2A3559"/>
+      </pattern>
+    </defs>
+    <rect width="860" height="300" fill="#2A2238"/>
+    <rect width="860" height="300" fill="url(#dots)"/>
 
-<section class="station" id="s2" data-step="2" data-label="Busken">
-  <div class="st-head"><span class="num">2</span><h3>Busken</h3></div>
-  <div class="st-sub"><span class="ar">العليقة</span><span class="min">3 min</span></div>
-  <figure>
-    <svg class="scene" viewBox="0 0 320 180" role="img" aria-label="En brinnande buske och ett par skor på en matta">
-      <rect width="320" height="180" fill="#251710"/>
-      <ellipse cx="205" cy="152" rx="100" ry="14" fill="#DDAE55" opacity=".07"/>
-      <g>
-        <path d="M205 44c16 14 28 30 28 48a28 28 0 0 1-56 0c0-18 12-34 28-48z" fill="#B45A3C"/>
-        <path d="M205 66c9 9 16 19 16 30a16 16 0 0 1-32 0c0-11 7-21 16-30z" fill="#DDAE55"/>
-        <path d="M205 86c4.5 5 8 10 8 15a8 8 0 0 1-16 0c0-5 3.5-10 8-15z" fill="#FFF0CF"/>
-        <path d="M181 120c-8 6-13 14-14 22M229 120c8 6 13 14 14 22" stroke="#6B4A33" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
-      <rect x="40" y="124" width="92" height="26" rx="6" fill="#3E2A1D"/>
-      <g fill="#8A6246">
-        <path d="M54 130h22c6 0 9 3 12 7 2 3 0 6-4 6H56c-3 0-5-2-5-5v-4c0-2 1-4 3-4z"/>
-        <path d="M94 130h22c6 0 9 3 12 7 2 3 0 6-4 6H96c-3 0-5-2-5-5v-4c0-2 1-4 3-4z"/>
-      </g>
-    </svg>
-    <figcaption>Spärra vägen med kroppen innan de går in. Låt det bli stoj — det är meningen.</figcaption>
-  </figure>
-  <ol class="do">
-    <li>”Stopp. Hit in går man inte med skor.” Vänta tills alla står i strumplästen innanför.</li>
-    <li>Sedan tystare: Mose var åttio år och hade levt fyrtio år som herde i öknen. Ingenting hade hänt med hans liv. En vanlig dag brinner en buske utan att brinna upp.</li>
-  </ol>
-  <div class="say">
-    <p class="ar">ربنا قال لموسى: اخلع حذاءك لأن المكان ده مقدس. علشان كده إحنا كمان بنقلع الجزمة قدام الهيكل</p>
-    <p class="sv">”Gud sa till Mose: Ta av dig skorna, för platsen är helig. Därför tar vi också av oss skorna framför altaret i kyrkan.”</p>
-  </div>
-  <p>Peka på skohögen. <b>Det var därför.</b> Säg sedan det som är hela poängen med stationen, rakt: Mose sa <i>vem är jag?</i> — och Gud svarade inte på den frågan. Han sa: <i>jag är med dig.</i></p>
-  <details class="why"><summary>Varför skorna?</summary><div class="inner">
-    <p>Det är inte en regel om golvet. Det är en gräns: här är marken annorlunda för att Gud är där. Barnen känner skillnaden i fötterna innan de förstår den i huvudet, och de bär den med sig in i kyrkan nästa gång de ser någon som tjänar i altaret.</p>
-    <p>Skorna ligger kvar tills lektionen är slut. Det är en del av poängen.</p>
-  </div></details>
-  <ol class="do" start="3">
-    <li>En fråga, snabbt svar, gå vidare: ”Vem av er har fått något som känns för stort? En läxa, en match, något hemma?” Två svar räcker.</li>
-    <li>Avsluta själv: ”Mose var åttio och tyckte han var fel person. Gud tyckte inte det.”</li>
-  </ol>
-  <p class="takeaway">Gud svarar inte på <i>vem är jag</i>. Han svarar <i>jag är med dig</i>.</p>
-</section>
+    <!-- havskanalen mellan Egypten och Sinaihalvön -->
+    <path d="M318 0c-10 40-26 72-22 110 4 38 18 70 10 110-6 30-22 50-50 80h368c8-36 10-60 6-86-8-44-34-70-58-108-20-32-28-66-20-106z" fill="#1A4C57"/>
+    <g stroke="#2E8089" stroke-width="2" fill="none" opacity=".6">
+      <path d="M306 58c20 9 42 9 62 0"/><path d="M300 116c20 9 42 9 62 0"/>
+      <path d="M310 174c20 9 42 9 62 0"/><path d="M322 232c20 9 42 9 62 0"/>
+    </g>
 
-<section class="station" id="s3" data-step="3" data-label="Plågorna">
-  <div class="st-head"><span class="num">3</span><h3>Plågorna</h3></div>
-  <div class="st-sub"><span class="ar">الضربات</span><span class="min">4 min</span></div>
-  <figure>
-    <svg class="scene" viewBox="0 0 320 180" role="img" aria-label="En dörrpost med blod på tre ställen">
-      <rect width="320" height="180" fill="#251710"/>
-      <rect x="112" y="30" width="96" height="130" rx="4" fill="#3E2A1D"/>
-      <rect x="126" y="44" width="68" height="116" rx="3" fill="#1A0F0A"/>
-      <g fill="#B45A3C">
-        <rect x="116" y="52" width="8" height="26" rx="4"/>
-        <rect x="196" y="52" width="8" height="26" rx="4"/>
-        <rect x="140" y="34" width="40" height="8" rx="4"/>
-      </g>
-      <circle cx="186" cy="104" r="3.5" fill="#DDAE55"/>
-      <g opacity=".75" fill="#6B4A33">
-        <ellipse cx="46" cy="60" rx="11" ry="8"/><circle cx="42" cy="54" r="2.4"/><circle cx="50" cy="54" r="2.4"/>
-        <ellipse cx="46" cy="118" rx="4" ry="7"/><path d="M40 114l-6-5M52 114l6-5" stroke="#6B4A33" stroke-width="2"/>
-        <circle cx="274" cy="60" r="5"/><circle cx="286" cy="70" r="4"/><circle cx="264" cy="72" r="3.5"/>
-        <rect x="262" y="104" width="26" height="26" rx="4"/>
-      </g>
-    </svg>
-    <figcaption>Fyra lappar i en skål: grodor, flugor, hagel, mörker. Max fyrtio sekunder per lapp.</figcaption>
-  </figure>
-  <ol class="do">
-    <li>”Mose gick till farao och sa: släpp mitt folk.” Farao sa nej. Och nej. Tio gånger sa han nej.</li>
-    <li>Charad, ett barn i taget, inga ord. Ledtråd på arabiska om ingen gissar: <span class="ar" style="display:inline">الضفادع · الذباب · البرد · الظلمة</span></li>
-    <li>När den fjärde är klar: <b>höj handen och vänta.</b> Sänk rösten rejält. Kontrasten gör jobbet.</li>
-  </ol>
-  <p>”Men den sista natten var ingen att skratta åt.” Varje familj skulle ta ett felfritt lamm och måla blodet på dörrposterna. Rita i luften med fingret: vänster post, höger post, över dörren. Långsamt.</p>
-  <div class="say">
-    <p class="sv">”Den natten gick ett dödsbud genom Egypten. Och vid varje dörr där blodet fanns gick det förbi. Inte förbi för att de som bodde där var bättre. Förbi för att blodet fanns på dörren.”</p>
-  </div>
-  <details class="why"><summary>Varför är den här stationen högljudd?</summary><div class="inner">
-    <p>Den ligger med flit mellan två stilla stationer. Skratten är inte ett avbrott i lektionen, de är det som gör att tystnaden efteråt hörs. Om du dämpar charaden får du ingen kontrast att arbeta med.</p>
-    <p>Ställ frågan ”Var möter ni Lammet i dag?” och vänta ordentligt. Den är värd tystnaden. Kommer de inte fram till det: ”Vad kallar vi det som ligger på altaret?”</p>
-  </div></details>
-  <p class="takeaway"><span class="ar">المسيح هو فصحنا</span>Kristus är vårt påskalamm</p>
-</section>
+    <!-- Nilen -->
+    <path d="M112 300c6-58-10-94-6-138 3-34 16-60 14-96-1-20-6-38-14-56" stroke="#2E8089" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M112 156L70 108M112 156l38-52" stroke="#2E8089" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>
 
-<section class="station" id="s4" data-step="4" data-label="Röda havet">
-  <div class="st-head"><span class="num">4</span><h3>Röda havet</h3></div>
-  <div class="st-sub"><span class="ar">البحر الأحمر</span><span class="min">4 min</span></div>
-  <figure>
-    <svg class="scene" id="seaScene" viewBox="0 0 320 180" role="img" aria-label="Havet som delar sig och lämnar en torr väg">
-      <rect width="320" height="180" fill="#1A2F3F"/>
-      <circle cx="268" cy="38" r="15" fill="#DDAE55" opacity=".5"/>
-      <g id="seaFloor" opacity="0">
-        <rect x="128" y="52" width="64" height="128" fill="#C9B288"/>
-        <path d="M136 180v-128M152 180v-128M168 180v-128M184 180v-128" stroke="#A68F68" stroke-width="1" opacity=".5"/>
-      </g>
-      <g id="seaLeft">
-        <rect x="0" y="52" width="170" height="128" fill="#39637F"/>
-        <path d="M0 70h170M0 92h170M0 114h170M0 136h170M0 158h170" stroke="#5B86A1" stroke-width="2" opacity=".45"/>
-      </g>
-      <g id="seaRight">
-        <rect x="150" y="52" width="170" height="128" fill="#39637F"/>
-        <path d="M150 70h170M150 92h170M150 114h170M150 136h170M150 158h170" stroke="#5B86A1" stroke-width="2" opacity=".45"/>
-      </g>
-      <g id="walker" opacity="0">
-        <circle cx="160" cy="138" r="7" fill="#F2E3CB"/>
-        <path d="M160 145v18M160 150l-8 6M160 150l8 6M160 163l-6 10M160 163l6 10" stroke="#F2E3CB" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
-    </svg>
-    <figcaption>Bläddra vidare så delar sig havet. I rummet: två barn håller lakanen, resten går igenom en och en.</figcaption>
-  </figure>
-  <ol class="do">
-    <li>Välj lakanbärarna i förväg — två som behöver en uppgift, inte de två snabbaste. Ställ dem med fem stegs mellanrum.</li>
-    <li>De andra trängs i ena änden. ”Stå nära varandra. Närmare. Så där.” Gå bakom dem och tramp i golvet. Sexhundra vagnar.</li>
-    <li>Folket skrek på Mose: <i>bättre slav än död.</i> Och Mose sa fyra ord. Säg versen själv först, högt.</li>
-  </ol>
-  <div class="say">
-    <p class="ar">الرَّبُّ يُقَاتِلُ عَنْكُمْ وَأَنْتُمْ تَصْمُتُونَ</p>
-    <p class="sv">”HERREN skall strida för eder, och I skolen vara stilla.”</p>
-    <span class="ref">2 Mos. 14:14 · خروج 14: 14</span>
-  </div>
-  <ol class="do" start="4">
-    <li>Låt dem säga efter två gånger. Andra gången högre. ”En gång till, och nu på riktigt.”</li>
-    <li>Gå igenom. Du först, de efter, en och en. Säg versen om och om igen medan de går. <b>Det ska kännas långt.</b></li>
-    <li>När siste man är igenom: nicka åt lakanbärarna. De sänker lakanen bakom gruppen. ”Och vattnet stängdes. Vagnarna kom aldrig fram.”</li>
-    <li><b>Byt bärare och gå en gång till</b> — de två som höll lakanen ska också ha gått igenom. Det är den här gången de minns om fem år.</li>
-  </ol>
-  <p>Nu, medan de fortfarande står kvar på andra sidan — det här är ögonblicket:</p>
-  <div class="say">
-    <p class="ar">إنتم كمان عديتم في المية: يوم معموديتكم</p>
-    <p class="sv">”Ni har också gått genom vattnet: den dagen ni blev döpta.” Pausa. ”Det som var farligast blev vägen ut. Det är vad som händer i dopet också.”</p>
-  </div>
-  <details class="why"><summary>Om någon frågar: ”jag minns inte mitt dop”</summary><div class="inner">
-    <p>Nej, det gör de inte, de var spädbarn. Säg att det inte spelar någon roll — Gud minns.</p>
-    <p>Fader Tadros Malaty ser passagen genom Röda havet som en bild av dopet, där det onda drunknar, och Moses stav som en bild av korset (K22).</p>
-  </div></details>
-  <p class="takeaway">Det som var farligast blev vägen ut.</p>
-</section>
+    <!-- pyramider -->
+    <g fill="#413455"><path d="M146 214l34-52 34 52z"/><path d="M192 214l24-38 24 38z"/></g>
+    <g fill="#4E3F66"><path d="M146 214l34-52 7 52z"/><path d="M192 214l24-38 5 38z"/></g>
 
-<section class="station" id="s5" data-step="5" data-label="Sinai">
-  <div class="st-head"><span class="num">5</span><h3>Sinai</h3></div>
-  <div class="st-sub"><span class="ar">سيناء</span><span class="min">8 min</span></div>
-  <figure>
-    <svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Ett berg med moln på toppen och två tavlor">
-      <rect width="320" height="180" fill="#251710"/>
-      <path d="M0 180l96-108 54 62 34-38 136 84z" fill="#4A3122"/>
-      <path d="M96 72l-40 46h80z" fill="#5E4029"/>
-      <ellipse cx="96" cy="62" rx="54" ry="20" fill="#C4AC8E" opacity=".35"/>
-      <ellipse cx="78" cy="56" rx="30" ry="14" fill="#C4AC8E" opacity=".3"/>
-      <g transform="translate(206 92)">
-        <path d="M0 14C0 6 7 0 15 0s15 6 15 14v52H0z" fill="#E6D4B4"/>
-        <path d="M34 14C34 6 41 0 49 0s15 6 15 14v52H34z" fill="#E6D4B4"/>
-        <g stroke="#8A6246" stroke-width="2.2" opacity=".65">
-          <path d="M7 26h16M7 36h16M7 46h16M7 56h16"/>
-          <path d="M41 24h16M41 32h16M41 40h16M41 48h16M41 56h16"/>
+    <!-- berget Sinai -->
+    <path d="M688 240l56-96 56 96z" fill="#413455"/>
+    <path d="M688 240l56-96 11 96z" fill="#55456F"/>
+    <ellipse cx="744" cy="140" rx="44" ry="15" fill="#9BA4C2" opacity=".35"/>
+
+    <!-- själva uttåget -->
+    <path d="M276 200C320 206 360 196 400 192C470 184 520 214 572 220C640 228 700 206 760 184"
+      stroke="#C9A96B" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+
+    <g id="mapStops"></g>
+
+    <g font-family="Baloo Bhaijaan 2, sans-serif" font-size="15" fill="#9BA4C2">
+      <text x="22" y="288">Egypten · مصر</text>
+      <text x="432" y="288" text-anchor="middle">Röda havet · البحر الأحمر</text>
+      <text x="838" y="288" text-anchor="end">Sinai · سيناء</text>
+    </g>
+  </svg>
+  <figcaption>Hållplatserna sitter där de hände. Den prickade linjen är själva uttåget, från hållplats 6 och framåt.</figcaption>
+</figure>
+
+<div class="route" id="route">
+  <div class="road" aria-hidden="true">
+    <div class="asphalt"></div>
+    <div class="done" id="roadDone"></div>
+    <div class="dashes"></div>
+    <div class="trav" id="trav">
+      <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#E8A33D"/><circle cx="13" cy="13" r="4.5" fill="#141B33"/></svg>
+    </div>
+  </div>
+
+  <!-- 1 -->
+  <section class="stop" id="h1" data-n="1" data-map="180,218" data-label="Josef">
+    <span class="pin">1</span>
+    <div class="stophead"><h3>Där vi slutade</h3><span class="ar">يوسف في مصر</span><span class="mins">2 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="Pyramider mot en kvällshimmel med sädeskärvar i förgrunden">
+        <rect width="800" height="300" fill="#231D33"/>
+        <circle cx="620" cy="104" r="54" fill="#E8A33D" opacity=".85"/>
+        <path d="M0 232h800v68H0z" fill="#3A2F1E"/>
+        <g fill="#2E2743"><path d="M72 232l118-150 118 150z"/><path d="M250 232l86-110 86 110z"/><path d="M400 232l62-78 62 78z"/></g>
+        <g fill="#413757"><path d="M72 232l118-150 22 150z"/><path d="M250 232l86-110 16 110z"/><path d="M400 232l62-78 12 78z"/></g>
+        <g stroke="#8C7340" stroke-width="5" stroke-linecap="round" fill="none">
+          <path d="M566 300v-74M604 300v-92M642 300v-66M680 300v-84M718 300v-72"/>
         </g>
-      </g>
-    </svg>
-    <figcaption>Den enda stationen där ni sitter ner. Säg det: ”Nu sätter vi oss. Vi har gått klart.”</figcaption>
-  </figure>
-  <p>Tre månader senare står de vid ett berg. Molnet ligger på toppen, och Mose går upp i det. Fyrtio dagar. Ställ de två tomma tavlorna framför gruppen och låt ett barn som läser bra på arabiska läsa första meningen.</p>
-  <div class="say">
-    <p class="ar">أَنَا الرَّبُّ إِلهُكَ الَّذِي أَخْرَجَكَ مِنْ أَرْضِ مِصْرَ مِنْ بَيْتِ الْعُبُودِيَّةِ</p>
-    <p class="sv">”Jag är HERREN, din Gud, som har fört dig ut ur Egyptens land, ur träldomshuset.”</p>
-    <span class="ref">2 Mos. 20:2 · خروج 20: 2</span>
-  </div>
-  <p><b>Ställ frågan och vänta ut tystnaden.</b> Svara inte själv för tidigt: ”Varför börjar Gud med att påminna om att han räddade dem?”</p>
-  <details class="why"><summary>Svaret, när någon kommit nära</summary><div class="inner">
-    <p>Han räddade dem först. Buden kom efteråt. De behövde inte förtjäna något — de var redan fria när de fick dem. Det är skillnaden mellan regler och kärlek.</p>
-    <p>Malaty påpekar just detta: lagen kom efter befrielsen. Första tavlan gäller kärleken till Gud, den andra kärleken till nästan, Matt. 22:37–40 (K23).</p>
-  </div></details>
-  <p>Dela ut de tio korten, ett barn kan få två. ”Läs det högt och sätt det där det hör hemma.” <b>Låt dem göra fel.</b> Rätta inte direkt — fråga gruppen.</p>
-  <div class="tablets">
-    <div class="tablet">
-      <h4>Kärlek till Gud</h4>
-      <p class="ar">المحبة لربنا</p>
-      <ol>
-        <li><p class="ar">لا يكن لك آلهة أخرى</p><span>Du skall inte ha andra gudar</span></li>
-        <li><p class="ar">لا تصنع تمثالًا لتسجد له</p><span>Du skall inte tillbe avgudar</span></li>
-        <li><p class="ar">لا تنطق باسم الرب باطلًا</p><span>Du skall inte missbruka Herrens namn</span></li>
-        <li><p class="ar">اذكر يوم الرب لتقدّسه</p><span>Kom ihåg att helga Herrens dag</span></li>
-      </ol>
-    </div>
-    <div class="tablet">
-      <h4>Kärlek till nästan</h4>
-      <p class="ar">المحبة للناس</p>
-      <ol start="5">
-        <li><p class="ar">أكرم أباك وأمك</p><span>Hedra din far och din mor</span></li>
-        <li><p class="ar">لا تقتل</p><span>Du skall inte dräpa</span></li>
-        <li><p class="ar">لا تزنِ</p><span>Du skall inte begå äktenskapsbrott</span></li>
-        <li><p class="ar">لا تسرق</p><span>Du skall inte stjäla</span></li>
-        <li><p class="ar">لا تشهد بالزور</p><span>Du skall inte ljuga om din nästa</span></li>
-        <li><p class="ar">لا تشتهِ ما لقريبك</p><span>Du skall inte begära det som tillhör din nästa</span></li>
-      </ol>
-    </div>
-  </div>
-  <p>Fyra till vänster, sex till höger. ”Jesus sammanfattade båda tavlorna i två meningar: älska Gud, och älska din nästa som dig själv.”</p>
-  <h4 style="font-family:var(--display);margin:1.4rem 0 .5rem">Tre vardagskort</h4>
-  <ol class="do">
-    <li>”Någon i klassen sprider ett rykte om en tjej. Det är inte sant. Alla skrattar.”</li>
-    <li>”Du hittar en mobil på bänken i omklädningsrummet. Ingen ser dig.”</li>
-    <li>”Du lovade komma hem klockan sex. Klockan är kvart i sju och det är roligt där du är.”</li>
-  </ol>
-  <p style="color:var(--sand-dim);font-size:.93rem">Pressa inte fram rätt svar, och håll inget facit. Om de diskuterar är det bättre än om de svarar snabbt. Det tredje kortet kan lika gärna läsas som bud 5 som bud 9 — låt dem argumentera.</p>
-  <details class="why"><summary>Guldkalven, kort</summary><div class="inner">
-    <p>Medan Mose var uppe på berget tröttnade folket på att vänta. De gjorde en kalv av sitt guld. Mose kom ner, såg den, och tavlorna gick sönder i hans händer.</p>
-    <p>Paus. ”Och vet ni vad Gud sa? Hugg ut två nya. Och han skrev orden en gång till. Den som går fel får nya tavlor. Det är det vi gör när vi biktar oss.”</p>
-  </div></details>
-  <p class="takeaway">Gud räddade först. Buden kom efteråt.</p>
-</section>
+        <g fill="#C9A96B">
+          <path d="M566 226c-13-16-13-38 0-54 13 16 13 38 0 54z"/>
+          <path d="M604 208c-13-16-13-38 0-54 13 16 13 38 0 54z"/>
+          <path d="M642 234c-13-16-13-38 0-54 13 16 13 38 0 54z"/>
+          <path d="M680 216c-13-16-13-38 0-54 13 16 13 38 0 54z"/>
+          <path d="M718 228c-13-16-13-38 0-54 13 16 13 38 0 54z"/>
+        </g>
+        <g stroke="#8C7340" stroke-width="2" opacity=".65" fill="none">
+          <path d="M566 218v-38M604 200v-38M642 226v-38M680 208v-38M718 220v-38"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">Fråga rakt ut: ”Vem minns vad som hände med Josef förra veckan?” Två svar, inte fler. Sedan sammanfattar du själv: Josef blev den som styrde Egypten, och han hämtade sin far och sina bröder dit. Sjuttio personer flyttade in i ett främmande land och det gick bra för dem.</p>
+    <p class="tell">Räkna sedan långsamt på fingrarna: ”Hundra år. Tvåhundra. Trehundra. <em>Fyrahundra år.</em> Familjen blev ett folk, och folket blev så många att en ny farao blev rädd för dem. Och då gjorde han dem till slavar.”</p>
+    <span class="pin-note">Resan börjar på samma plats som förra lektionen slutade.</span>
+  </section>
 
-<section class="station" id="s6" data-step="6" data-label="Andas">
-  <div class="st-head"><span class="num">6</span><h3>Andas</h3></div>
-  <div class="st-sub"><span class="ar">النَّفَس</span><span class="min">3 min</span></div>
-  <p>Det här är lektionens tyngdpunkt, inte en utfyllnad före slutet. Stressa inte genom den även om klockan tryckt på. ”Sitt bekvämt. Blunda om ni vill — ni måste inte.” Vänta tills det är stilla. Det tar längre tid än du tror.</p>
-  <div class="breath-wrap">
-    <div class="breath" id="breath">
-      <div>
-        <p class="ar" id="bAr">الرب يقاتل عني</p>
-        <p class="sv" id="bSv">Herren strider för mig</p>
+  <!-- 2 -->
+  <section class="stop" id="h2" data-n="2" data-map="118,170" data-label="Korgen">
+    <span class="pin">2</span>
+    <div class="stophead"><h3>Korgen i vassen</h3><span class="ar">السلة في النيل</span><span class="mins">3 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En korg som flyter bland vass i Nilen">
+        <rect width="800" height="300" fill="#1A2740"/>
+        <circle cx="150" cy="78" r="38" fill="#F2E8D3" opacity=".22"/>
+        <rect y="150" width="800" height="150" fill="#1A4C57"/>
+        <g stroke="#2E8089" stroke-width="3" fill="none" opacity=".7">
+          <path d="M0 184c40-14 80 14 120 0s80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0"/>
+          <path d="M0 230c40-14 80 14 120 0s80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0"/>
+          <path d="M0 274c40-14 80 14 120 0s80-14 120 0 80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0"/>
+        </g>
+        <g stroke="#2F6B4A" stroke-width="7" stroke-linecap="round" fill="none">
+          <path d="M44 300V140M78 300V116M112 300V154M700 300V128M736 300V104M772 300V146"/>
+        </g>
+        <g fill="#3E8A5E">
+          <path d="M44 140c-18-22-14-46 0-60 14 14 18 38 0 60z"/><path d="M78 116c-18-22-14-46 0-60 14 14 18 38 0 60z"/>
+          <path d="M112 154c-18-22-14-46 0-60 14 14 18 38 0 60z"/><path d="M700 128c18-22 14-46 0-60-14 14-18 38 0 60z"/>
+          <path d="M736 104c18-22 14-46 0-60-14 14-18 38 0 60z"/><path d="M772 146c18-22 14-46 0-60-14 14-18 38 0 60z"/>
+        </g>
+        <g transform="translate(400 196)">
+          <ellipse cx="0" cy="26" rx="96" ry="12" fill="#123C46"/>
+          <path d="M-78 0h156c-6 26-24 40-78 40S-72 26-78 0z" fill="#C9A96B"/>
+          <path d="M-78 0h156c-6 26-24 40-78 40z" fill="#A98B52"/>
+          <path d="M-84-8h168v12h-168z" fill="#DFC28A" rx="4"/>
+          <g stroke="#8C7340" stroke-width="2" opacity=".7">
+            <path d="M-60 6v24M-30 8v28M0 8v30M30 8v28M60 6v24"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">”Farao gav en order: varje pojke som föds hos hebréerna ska kastas i Nilen.” Säg det utan att mjuka upp det. Barnen tål det, och det är därför nästa mening betyder något.</p>
+    <p class="tell">En mamma, Jokebed, gömde sin son i tre månader. När hon inte kunde gömma honom längre gjorde hon en korg, tätade den och satte den i vassen vid flodkanten. Hans storasyster Mirjam ställde sig på avstånd för att se vad som skulle hända. Faraos egen dotter kom ner för att bada, hittade korgen — och behöll barnet. Mirjam klev fram och frågade om hon skulle hämta en amma. Det blev pojkens riktiga mamma. Hon fick betalt för att ta hand om sitt eget barn.</p>
+    <ul class="act">
+      <li><b>Gör:</b> ställ frågan och vänta. ”Pojken växte upp i faraos palats. Vem i palatset visste vem han egentligen var?”</li>
+    </ul>
+    <span class="pin-note">Farao kastade pojkarna i floden. Gud räddade en av dem <em>med</em> floden.</span>
+  </section>
+
+  <!-- 3 -->
+  <section class="stop" id="h3" data-n="3" data-map="820,172" data-label="Midjan">
+    <span class="pin">3</span>
+    <div class="stophead"><h3>Fyrtio år vid brunnen</h3><span class="ar">الهروب إلى مديان</span><span class="mins">2 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En brunn och en fårhjord på en ökenslätt">
+        <rect width="800" height="300" fill="#2B2340"/>
+        <circle cx="130" cy="92" r="44" fill="#E8A33D" opacity=".5"/>
+        <path d="M0 208c120-34 200 14 300-4s150-52 260-34 180 10 240-6v136H0z" fill="#3B3152"/>
+        <path d="M0 246c140-28 220 10 320-6s180-34 280-20 140 6 200-4v84H0z" fill="#4A3C5E"/>
+        <g transform="translate(206 150)">
+          <rect x="-56" y="44" width="112" height="56" rx="6" fill="#2E2743"/>
+          <rect x="-56" y="34" width="112" height="16" rx="6" fill="#55456F"/>
+          <path d="M-44 34V-2M44 34V-2" stroke="#55456F" stroke-width="9" stroke-linecap="round"/>
+          <path d="M-56-2h112l-14-20H-42z" fill="#8C7340"/>
+          <path d="M0 2v30" stroke="#C9A96B" stroke-width="3"/>
+          <rect x="-13" y="30" width="26" height="18" rx="3" fill="#C9A96B"/>
+        </g>
+        <g fill="#E4DCC8">
+          <g transform="translate(470 228)"><ellipse cx="0" cy="0" rx="40" ry="26"/><circle cx="36" cy="-16" r="15"/><g stroke="#9C8F78" stroke-width="5" stroke-linecap="round"><path d="M-22 22v18M-6 24v16M12 24v16M26 22v18"/></g></g>
+          <g transform="translate(590 250) scale(.8)"><ellipse cx="0" cy="0" rx="40" ry="26"/><circle cx="36" cy="-16" r="15"/><g stroke="#9C8F78" stroke-width="6" stroke-linecap="round"><path d="M-22 22v18M-6 24v16M12 24v16M26 22v18"/></g></g>
+          <g transform="translate(690 222) scale(.62)"><ellipse cx="0" cy="0" rx="40" ry="26"/><circle cx="36" cy="-16" r="15"/><g stroke="#9C8F78" stroke-width="7" stroke-linecap="round"><path d="M-22 22v18M-6 24v16M12 24v16M26 22v18"/></g></g>
+        </g>
+        <path d="M352 268V150c0-20 26-24 26-4" stroke="#8C7340" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </svg>
+    </figure>
+    <p class="tell">Mose blev vuxen. En dag såg han en egyptier slå en hebré, och han slog tillbaka så hårt att egyptiern dog. Han grävde ner honom i sanden. Nästa dag visste alla. Mose flydde ut i öknen.</p>
+    <p class="tell">Där satte han sig vid en brunn, hjälpte sju systrar att vattna sina får, gifte sig med en av dem och blev herde åt sin svärfar. Och sedan hände ingenting. I fyrtio år.</p>
+    <span class="pin-note">När Gud kallade honom var han åttio år gammal och hade misslyckats en gång.</span>
+  </section>
+
+  <!-- 4 -->
+  <section class="stop" id="h4" data-n="4" data-map="698,226" data-label="Busken">
+    <span class="pin">4</span>
+    <div class="stophead"><h3>Busken som brann</h3><span class="ar">العليقة المشتعلة</span><span class="mins">3 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En buske i lågor som inte brinner upp, med ett par avtagna skor bredvid">
+        <rect width="800" height="300" fill="#231D33"/>
+        <path d="M0 240c130-26 210 10 310-6s170-30 270-18 160 6 220-2v86H0z" fill="#382D2A"/>
+        <ellipse cx="420" cy="258" rx="210" ry="26" fill="#E8A33D" opacity=".14"/>
+        <circle cx="420" cy="150" r="150" fill="#E8A33D" opacity=".07"/>
+        <g fill="#2F2217">
+          <circle cx="420" cy="214" r="62"/><circle cx="356" cy="228" r="46"/><circle cx="486" cy="228" r="46"/>
+          <circle cx="388" cy="182" r="40"/><circle cx="454" cy="182" r="40"/><circle cx="420" cy="166" r="34"/>
+          <rect x="406" y="214" width="28" height="48"/>
+        </g>
+        <g fill="#44331F">
+          <circle cx="366" cy="200" r="22"/><circle cx="470" cy="206" r="20"/><circle cx="418" cy="196" r="24"/>
+        </g>
+        <g fill="#A8392E">
+          <path d="M420 32c44 56 68 94 68 122a68 68 0 0 1-136 0c0-28 24-66 68-122z"/>
+          <path d="M330 118c22 32 34 54 34 70a34 34 0 0 1-68 0c0-16 12-38 34-70z"/>
+          <path d="M510 118c22 32 34 54 34 70a34 34 0 0 1-68 0c0-16 12-38 34-70z"/>
+        </g>
+        <g fill="#E8A33D">
+          <path d="M420 86c26 34 40 56 40 73a40 40 0 0 1-80 0c0-17 14-39 40-73z"/>
+          <path d="M330 152c12 18 19 30 19 39a19 19 0 0 1-38 0c0-9 7-21 19-39z"/>
+          <path d="M510 152c12 18 19 30 19 39a19 19 0 0 1-38 0c0-9 7-21 19-39z"/>
+        </g>
+        <path d="M420 132c13 18 20 29 20 38a20 20 0 0 1-40 0c0-9 7-20 20-38z" fill="#FBEBC4"/>
+      </svg>
+    </figure>
+    <p class="tell">En vanlig arbetsdag brinner en buske utan att brinna upp. Mose går närmare för att titta. Då hör han sitt eget namn, och den första instruktionen han får är inte ett uppdrag. Den handlar om fötterna.</p>
+    <blockquote>
+      <p class="ar">ربنا قال لموسى: اخلع حذاءك لأن المكان ده مقدس. علشان كده إحنا كمان بنقلع الجزمة قدام الهيكل</p>
+      <p>”Gud sa till Mose: ta av dig skorna, för platsen är helig. Därför tar vi också av oss skorna framför altaret i kyrkan.”</p>
+    </blockquote>
+    <ul class="act">
+      <li><b>Gör:</b> ta av dig dina egna skor medan du säger det, utan att kommentera det. Låt dem som vill göra likadant. Tvinga ingen, och säg inget om vilka som gjorde det.</li>
+      <li><b>Säg sedan:</b> Mose svarade ”vem är jag?” — och Gud svarade aldrig på den frågan. Han sa något annat: <em>jag är med dig.</em></li>
+    </ul>
+    <p class="tell">Mose kom med fyra ursäkter till. Den sista var att han inte kunde tala. Då fick han sin bror Aron med sig. Och så gick de tillbaka till landet han hade flytt ifrån, för att säga fyra ord till farao: <em>släpp mitt folk.</em></p>
+    <span class="pin-note">Gud svarar inte på <em>vem är jag</em>. Han svarar <em>jag är med dig</em>.</span>
+  </section>
+
+  <!-- 5 -->
+  <section class="stop" id="h5" data-n="5" data-map="214,128" data-label="Plågorna">
+    <span class="pin">5</span>
+    <div class="stophead"><h3>Tio gånger nej</h3><span class="ar">الضربات العشر · التجارب والعقبات لأهل مصر</span><span class="mins">3 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En dörröppning med blod målat på dörrposterna, i ett mörker fullt av insekter och hagel">
+        <rect width="800" height="300" fill="#191424"/>
+        <g fill="#2A2238" opacity=".9"><rect width="800" height="300"/></g>
+        <g fill="#3A2F4A" opacity=".8">
+          <circle cx="92" cy="60" r="9"/><circle cx="148" cy="118" r="6"/><circle cx="70" cy="178" r="7"/>
+          <circle cx="188" cy="54" r="5"/><circle cx="124" cy="236" r="8"/><circle cx="214" cy="170" r="6"/>
+          <circle cx="652" cy="72" r="8"/><circle cx="716" cy="134" r="6"/><circle cx="604" cy="196" r="7"/>
+          <circle cx="742" cy="54" r="5"/><circle cx="678" cy="240" r="9"/><circle cx="748" cy="200" r="6"/>
+        </g>
+        <g fill="#4A3F5E" opacity=".55">
+          <ellipse cx="256" cy="92" rx="13" ry="9"/><ellipse cx="560" cy="150" rx="11" ry="8"/>
+          <ellipse cx="300" cy="226" rx="12" ry="8"/><ellipse cx="520" cy="58" rx="10" ry="7"/>
+        </g>
+        <rect x="312" y="40" width="176" height="260" fill="#3A2F2A"/>
+        <rect x="336" y="64" width="128" height="236" fill="#0E0B16"/>
+        <g fill="#A8392E">
+          <rect x="316" y="78" width="14" height="52" rx="7"/>
+          <rect x="470" y="78" width="14" height="52" rx="7"/>
+          <rect x="370" y="44" width="60" height="14" rx="7"/>
+        </g>
+        <circle cx="452" cy="186" r="5" fill="#C9A96B"/>
+        <ellipse cx="400" cy="296" rx="150" ry="12" fill="#E8A33D" opacity=".07"/>
+      </svg>
+    </figure>
+    <p class="tell">Mose kom till farao och sa: släpp mitt folk. Farao sa nej. Tio gånger kom Mose tillbaka, och tio gånger blev svaret nej — vatten som blev blod, grodor, flugor, boskapsdöd, bölder, hagel, gräshoppor, mörker. Varje gång lovade farao, och varje gång ändrade han sig.</p>
+    <ul class="act">
+      <li><b>Gör:</b> låt barnen räkna med dig på fingrarna, högt, hela vägen till tio. Det tar femton sekunder och de minns antalet.</li>
+      <li><b>Sänk sedan rösten.</b> Höj handen och vänta tills det är tyst innan du fortsätter. Kontrasten gör hela jobbet.</li>
+    </ul>
+    <p class="tell">”Den sista natten var ingen att skratta åt.” Varje familj skulle ta ett felfritt lamm och stryka blodet på dörrposterna. Rita i luften med fingret medan du säger det: vänster post, höger post, över dörren. Långsamt. Där blodet fanns gick natten förbi. Inte för att de som bodde där var bättre. För att blodet fanns på dörren.</p>
+    <ul class="act">
+      <li><b>Fråga:</b> ”Var möter ni Lammet i dag?” Vänta ordentligt. Kommer de inte fram till det: ”Vad kallar vi det som ligger på altaret?”</li>
+    </ul>
+    <span class="pin-note">Dörren räddades inte av familjen bakom den, utan av tecknet på den.</span>
+  </section>
+
+  <!-- 6 -->
+  <section class="stop" id="h6" data-n="6" data-map="276,200" data-label="Natten">
+    <span class="pin">6</span>
+    <div class="stophead"><h3>Natten de gick</h3><span class="ar">ليلة الخروج</span><span class="mins">2 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En lång rad människor som går ut ur Egypten i månsken">
+        <rect width="800" height="300" fill="#151A33"/>
+        <circle cx="664" cy="86" r="56" fill="#F2E8D3" opacity=".9"/>
+        <circle cx="642" cy="74" r="50" fill="#151A33"/>
+        <g fill="#F2E8D3" opacity=".6"><circle cx="96" cy="56" r="2"/><circle cx="220" cy="38" r="1.6"/><circle cx="330" cy="76" r="2.2"/><circle cx="470" cy="44" r="1.8"/><circle cx="150" cy="118" r="1.6"/><circle cx="548" cy="104" r="2"/></g>
+        <path d="M0 252c120-10 200 8 300 2s180-12 280-6 160 6 220 0v52H0z" fill="#0B0E1E"/>
+        <g fill="#05070F">
+          <g transform="translate(60 254) scale(1.00)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(134 254) scale(1.12)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(208 254) scale(0.74)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(272 254) scale(1.16)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(350 254) scale(1.02)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(414 254) scale(0.66)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(470 254) scale(1.10)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(544 254) scale(0.94)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(604 254) scale(0.80)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(660 254) scale(0.68)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(712 254) scale(0.56)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-11 20M2-20l11 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+          <g transform="translate(758 254) scale(0.46)"><rect x="-12" y="-52" width="24" height="34" rx="11"/><circle cx="0" cy="-60" r="10"/><path d="M-2-20l-7 20M2-20l7 20" stroke="#05070F" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+        </g>
+        <g fill="#05070F">
+          <rect x="146" y="200" width="24" height="18" rx="5"/>
+          <rect x="452" y="198" width="26" height="18" rx="5"/>
+          <path d="M286 198l-20-16v40z"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">Samma natt sa farao åt dem att ge sig av. De hade inte tid att låta brödet jäsa, så de tog med sig degen som den var. Egyptierna gav dem kläder och silver för att få dem att skynda. Efter fyrahundratrettio år gick de ut, och de gick hela natten.</p>
+    <span class="pin-note">De gick ut som ett folk, inte som en familj.</span>
+  </section>
+
+  <!-- 7 -->
+  <section class="stop" id="h7" data-n="7" data-map="400,192" data-label="Röda havet">
+    <span class="pin">7</span>
+    <div class="stophead"><h3>Vattnet som öppnade sig</h3><span class="ar">البحر الأحمر</span><span class="mins">5 min</span></div>
+    <figure class="view wide">
+      <svg viewBox="0 0 900 420" role="img" aria-label="Röda havet delat i två väggar med en torr väg emellan, och faraos vagnar bakom">
+        <rect width="900" height="420" fill="#121A33"/>
+        <g fill="#F2E8D3" opacity=".5"><circle cx="120" cy="44" r="2"/><circle cx="300" cy="30" r="1.6"/><circle cx="640" cy="52" r="2.2"/><circle cx="800" cy="34" r="1.8"/></g>
+        <!-- havsbotten -->
+        <rect x="358" y="130" width="184" height="290" fill="#C9A96B"/>
+        <g stroke="#A98B52" stroke-width="2" opacity=".6"><path d="M386 420V130M424 420V130M462 420V130M500 420V130"/></g>
+        <!-- vattenväggarna -->
+        <path d="M0 130h358v290H0z" fill="#1A4C57"/>
+        <path d="M542 130h358v290H542z" fill="#1A4C57"/>
+        <g stroke="#2E8089" stroke-width="3" fill="none" opacity=".75">
+          <path d="M0 168h358M0 214h358M0 260h358M0 306h358M0 352h358"/>
+          <path d="M542 168h358M542 214h358M542 260h358M542 306h358M542 352h358"/>
+        </g>
+        <path d="M358 130c-14 22-10 40 0 60s14 42 0 64 -10 44 0 66 14 42 0 62v38" stroke="#4FB3BC" stroke-width="5" fill="none" opacity=".8"/>
+        <path d="M542 130c14 22 10 40 0 60s-14 42 0 64 10 44 0 66-14 42 0 62v38" stroke="#4FB3BC" stroke-width="5" fill="none" opacity=".8"/>
+        <!-- folket på botten -->
+        <g fill="#2A2238">
+          <g transform="translate(400 392)"><rect x="-11" y="-38" width="22" height="38" rx="10"/><circle cx="0" cy="-46" r="9"/></g>
+          <g transform="translate(452 368) scale(.85)"><rect x="-11" y="-38" width="22" height="38" rx="10"/><circle cx="0" cy="-46" r="9"/></g>
+          <g transform="translate(496 344) scale(.72)"><rect x="-11" y="-38" width="22" height="38" rx="10"/><circle cx="0" cy="-46" r="9"/></g>
+          <g transform="translate(430 322) scale(.6)"><rect x="-11" y="-38" width="22" height="38" rx="10"/><circle cx="0" cy="-46" r="9"/></g>
+          <g transform="translate(472 300) scale(.5)"><rect x="-11" y="-38" width="22" height="38" rx="10"/><circle cx="0" cy="-46" r="9"/></g>
+        </g>
+        <!-- vagnarna bakom -->
+        <g fill="#5C2A24" opacity=".9" transform="translate(150 388)">
+          <rect x="-34" y="-30" width="54" height="26" rx="4"/><circle cx="-24" cy="2" r="13" fill="none" stroke="#5C2A24" stroke-width="5"/><circle cx="10" cy="2" r="13" fill="none" stroke="#5C2A24" stroke-width="5"/>
+          <path d="M20-24l44-10 6 10z"/>
+        </g>
+        <g fill="#5C2A24" opacity=".6" transform="translate(76 408) scale(.8)">
+          <rect x="-34" y="-30" width="54" height="26" rx="4"/><circle cx="-24" cy="2" r="13" fill="none" stroke="#5C2A24" stroke-width="6"/><circle cx="10" cy="2" r="13" fill="none" stroke="#5C2A24" stroke-width="6"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">De kom fram till ett hav och kunde inte komma vidare. Bakom dem hördes sexhundra vagnar. Folket vände sig mot Mose och skrek att det hade varit bättre att vara slav i Egypten än att dö här. Mose svarade med en mening.</p>
+    <blockquote>
+      <p class="ar">الرَّبُّ يُقَاتِلُ عَنْكُمْ وَأَنْتُمْ تَصْمُتُونَ</p>
+      <p>”HERREN skall strida för eder, och I skolen vara stilla.”</p>
+      <cite>2 Mos. 14:14 · خروج 14: 14</cite>
+    </blockquote>
+    <ul class="act">
+      <li><b>Gör:</b> två barn håller varsitt blått lakan, fem steg isär. Välj dem i förväg, och välj två som behöver en uppgift.</li>
+      <li>De andra trängs i ena änden. Gå bakom dem och tramp i golvet medan du berättar om vagnarna.</li>
+      <li>Alla säger versen tillsammans, två gånger. Andra gången högre.</li>
+      <li><b>Gå igenom.</b> Du först, de efter, en och en. Säg versen om och om igen medan de går. Det ska kännas långt.</li>
+      <li>När siste man är igenom sänker lakanbärarna lakanen bakom gruppen. ”Och vattnet stängdes. Vagnarna kom aldrig fram.”</li>
+      <li><b>Byt bärare och gå en gång till</b>, så att de två också går igenom. Det är den gången de minns om fem år.</li>
+    </ul>
+    <p class="tell">Nu, medan de står kvar på andra sidan — det här är ögonblicket:</p>
+    <blockquote>
+      <p class="ar">إنتم كمان عديتم في المية: يوم معموديتكم</p>
+      <p>”Ni har också gått genom vattnet: den dagen ni blev döpta.” Pausa. ”Det som var farligast blev vägen ut.”</p>
+    </blockquote>
+    <span class="pin-note">Det som var farligast blev vägen ut. Det är vad som händer i dopet också.</span>
+  </section>
+
+  <!-- 8 -->
+  <section class="stop" id="h8" data-n="8" data-map="572,220" data-label="Öknen">
+    <span class="pin">8</span>
+    <div class="stophead"><h3>Mat som kom varje morgon</h3><span class="ar">في البرية</span><span class="mins">2 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="En molnpelare över sanddyner, med vita korn på marken i gryningen">
+        <rect width="800" height="300" fill="#2B2F4E"/>
+        <circle cx="104" cy="228" r="54" fill="#F6D896"/>
+        <g fill="#D9D6E8">
+          <rect x="464" y="150" width="62" height="130"/>
+          <circle cx="495" cy="150" r="44"/><circle cx="452" cy="116" r="36"/><circle cx="538" cy="116" r="36"/>
+          <circle cx="495" cy="80" r="46"/><circle cx="448" cy="52" r="32"/><circle cx="544" cy="54" r="34"/>
+          <circle cx="495" cy="26" r="38"/>
+          <circle cx="480" cy="212" r="30"/><circle cx="512" cy="238" r="26"/>
+        </g>
+        <g fill="#F0EDF8" opacity=".5">
+          <circle cx="474" cy="86" r="26"/><circle cx="470" cy="150" r="20"/><circle cx="486" cy="36" r="20"/>
+        </g>
+        <path d="M0 226c130-30 210 12 310-6s170-34 270-20 160 8 220-4v104H0z" fill="#403658"/>
+        <path d="M0 262c150-26 230 10 330-6s180-28 270-16 140 6 200-2v62H0z" fill="#514668"/>
+        <g fill="#F2E8D3">
+          <circle cx="112" cy="282" r="4"/><circle cx="168" cy="268" r="3.4"/><circle cx="232" cy="286" r="4.4"/>
+          <circle cx="296" cy="272" r="3.2"/><circle cx="356" cy="288" r="4"/><circle cx="420" cy="276" r="3.6"/>
+          <circle cx="486" cy="290" r="4.2"/><circle cx="548" cy="274" r="3.2"/><circle cx="614" cy="286" r="4"/>
+          <circle cx="676" cy="272" r="3.6"/><circle cx="738" cy="288" r="4.2"/><circle cx="64" cy="270" r="3.4"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">Nu var de fria, och nu började de klaga. Inget vatten. Ingen mat. Och varje morgon låg det något vitt på marken som de aldrig hade sett. De frågade varandra <em>vad är det här?</em> — och det blev matens namn: manna. De fick samla precis så mycket de behövde för en dag. Sparade de till nästa dag ruttnade det.</p>
+    <p class="tell">På dagen gick en molnpelare framför dem och på natten en eldpelare. De behövde aldrig fråga vart de skulle.</p>
+    <span class="pin-note">Tillräckligt för i dag, varje dag. Det är samma bön som ”giv oss i dag vårt dagliga bröd”.</span>
+  </section>
+
+  <!-- 9 -->
+  <section class="stop" id="h9" data-n="9" data-map="762,184" data-label="Sinai">
+    <span class="pin">9</span>
+    <div class="stophead"><h3>Framme vid berget</h3><span class="ar">جبل سيناء · الوصايا العشر</span><span class="mins">7 min</span></div>
+    <figure class="view">
+      <svg viewBox="0 0 800 300" role="img" aria-label="Berget Sinai med ett moln på toppen och två stentavlor i förgrunden">
+        <rect width="800" height="300" fill="#241F38"/>
+        <path d="M0 300l260-236 136 150 84-92 320 178z" fill="#372E4E"/>
+        <path d="M260 64L148 164h224z" fill="#473C62"/>
+        <ellipse cx="258" cy="56" rx="118" ry="34" fill="#9BA4C2" opacity=".32"/>
+        <ellipse cx="206" cy="42" rx="68" ry="24" fill="#C9C6DA" opacity=".28"/>
+        <path d="M268 72l-26 42h30l-22 40" stroke="#E8A33D" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(548 150)">
+          <path d="M0 26C0 11 13 0 29 0s29 11 29 26v116H0z" fill="#E4DCC8"/>
+          <path d="M68 26C68 11 81 0 97 0s29 11 29 26v116H68z" fill="#E4DCC8"/>
+          <path d="M0 26C0 11 13 0 29 0v142H0z" fill="#CFC5AB"/>
+          <path d="M68 26C68 11 81 0 97 0v142H68z" fill="#CFC5AB"/>
+          <g stroke="#8C7340" stroke-width="3" opacity=".7" stroke-linecap="round">
+            <path d="M12 54h34M12 76h34M12 98h34M12 120h34"/>
+            <path d="M80 50h34M80 68h34M80 86h34M80 104h34M80 122h34"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
+    <p class="tell">Tre månader efter att de gick ut ur Egypten står de vid ett berg. Molnet ligger på toppen, och Mose går upp i det. Fyrtio dagar. Det här är den enda hållplatsen där ni sätter er ner — säg det högt: ”Nu sätter vi oss. Vi har gått klart.”</p>
+    <blockquote>
+      <p class="ar">أَنَا الرَّبُّ إِلهُكَ الَّذِي أَخْرَجَكَ مِنْ أَرْضِ مِصْرَ مِنْ بَيْتِ الْعُبُودِيَّةِ</p>
+      <p>”Jag är HERREN, din Gud, som har fört dig ut ur Egyptens land, ur träldomshuset.”</p>
+      <cite>2 Mos. 20:2 · خروج 20: 2</cite>
+    </blockquote>
+    <p class="tell">Ställ frågan och vänta ut tystnaden. Svara inte själv för tidigt: <em>varför börjar Gud med att påminna om att han räddade dem?</em> Svaret är hela lektionen. Han räddade dem först. Buden kom efteråt. De var redan fria när de fick dem.</p>
+    <ul class="act">
+      <li><b>Gör:</b> dela ut de tio korten, ett barn kan få två. ”Läs det högt och sätt det där det hör hemma.” Låt dem göra fel — rätta inte direkt, fråga gruppen.</li>
+    </ul>
+    <div class="tablets">
+      <div class="tablet">
+        <h4>Kärlek till Gud</h4>
+        <p class="ar">المحبة لربنا</p>
+        <ol>
+          <li><p class="ar">لا يكن لك آلهة أخرى</p><span>Du skall inte ha andra gudar</span></li>
+          <li><p class="ar">لا تصنع تمثالًا لتسجد له</p><span>Du skall inte tillbe avgudar</span></li>
+          <li><p class="ar">لا تنطق باسم الرب باطلًا</p><span>Du skall inte missbruka Herrens namn</span></li>
+          <li><p class="ar">اذكر يوم الرب لتقدّسه</p><span>Kom ihåg att helga Herrens dag</span></li>
+        </ol>
+      </div>
+      <div class="tablet">
+        <h4>Kärlek till nästan</h4>
+        <p class="ar">المحبة للناس</p>
+        <ol start="5">
+          <li><p class="ar">أكرم أباك وأمك</p><span>Hedra din far och din mor</span></li>
+          <li><p class="ar">لا تقتل</p><span>Du skall inte dräpa</span></li>
+          <li><p class="ar">لا تزنِ</p><span>Du skall inte begå äktenskapsbrott</span></li>
+          <li><p class="ar">لا تسرق</p><span>Du skall inte stjäla</span></li>
+          <li><p class="ar">لا تشهد بالزور</p><span>Du skall inte ljuga om din nästa</span></li>
+          <li><p class="ar">لا تشتهِ ما لقريبك</p><span>Du skall inte begära det som tillhör din nästa</span></li>
+        </ol>
       </div>
     </div>
-    <div class="breath-ctl">
-      <button class="go" id="bGo" type="button">Starta fem andetag</button>
-      <span class="count" id="bCount">0 / 5</span>
-    </div>
-  </div>
-  <p>Samma mening som vid havet, delad i två. Första halvan när ni andas in, andra när ni andas ut. <b>Andas med dem, hörbart.</b> Du leder med din egen andning, inte med rösten. Säg halvorna tyst själv de första två gångerna, sedan tystnar du och låter dem göra resten.</p>
-  <p>När det femte är klart, vänta tre sekunder till innan du talar. Mjukt: ”Öppna ögonen.”</p>
-  <details class="why"><summary>Vad du säger efteråt</summary><div class="inner">
-    <p>”Den här kan ni göra när som helst. Före ett prov. När ni inte kan sova. När något är jobbigt hemma och ni inte vet vad ni ska göra.”</p>
-    <p>”Ingen märker att ni gör det. Ni behöver inte blunda och ni behöver inte vara i kyrkan. Det är bön. Två halvor och ett andetag.”</p>
-  </div></details>
-  <p class="takeaway">Det enda de kan använda på tisdag.</p>
-</section>
+    <p class="tell">Fyra till vänster, sex till höger. ”Jesus sammanfattade båda tavlorna i två meningar: älska Gud, och älska din nästa som dig själv.”</p>
+    <p class="tell"><b>Tre vardagskort, om tiden räcker.</b> Läs ett i taget och fråga vilket bud det handlar om. Håll inget facit — om de diskuterar är det bättre än om de svarar snabbt.</p>
+    <ul class="act">
+      <li>Någon i klassen sprider ett rykte om en tjej. Det är inte sant. Alla skrattar.</li>
+      <li>Du hittar en mobil på bänken i omklädningsrummet. Ingen ser dig.</li>
+      <li>Du lovade komma hem klockan sex. Klockan är kvart i sju och det är roligt där du är.</li>
+    </ul>
+    <p class="tell"><b>Guldkalven, kort.</b> Medan Mose var uppe på berget tröttnade folket på att vänta och gjorde en kalv av sitt guld. Mose kom ner, såg den, och tavlorna gick sönder i hans händer. Paus. ”Och vet ni vad Gud sa? <em>Hugg ut två nya.</em> Och han skrev orden en gång till.”</p>
+    <span class="pin-note">Den som går fel får nya tavlor. Det är det vi gör när vi biktar oss.</span>
+  </section>
+</div>
 
-<section class="station" id="s7" data-step="7" data-label="Avslutning">
-  <div class="st-head"><span class="num">7</span><h3>Avslutning</h3></div>
-  <div class="st-sub"><span class="ar">الختام</span><span class="min">2–3 min</span></div>
-  <div class="say">
+<section class="block" id="slut">
+  <h3>Framme</h3>
+  <div class="card">
+    <h4>Andningsbönen, 2 min</h4>
+    <p>Alla sitter kvar. ”Blunda om ni vill — ni måste inte.” Vänta tills det är stilla, det tar längre tid än du tror. Samma mening som vid havet, delad i två: första halvan när ni andas in, andra när ni andas ut. Fem andetag. Andas med dem, hörbart, och säg halvorna tyst själv de två första gångerna. Sedan tystnar du.</p>
+    <p class="ar">الرب يقاتل عني · وأنا أصمت</p>
+    <p>”Herren strider för mig · och jag är stilla.” Säg efteråt att den går att göra före ett prov, när man inte kan sova, eller när något är jobbigt hemma. Ingen märker att man gör den.</p>
+  </div>
+  <div class="card">
+    <h4>Avslutning, 3 min</h4>
+    <p>Veckans vers i tre varv: viskande, högt, och sist något tokigt som ett barn får bestämma. Säg att det är samma mening som andningsbönen — den följer med hem.</p>
+    <p>Dela ut passen och pennorna <b>nu</b>, inte tidigare. Välj ett av de tio buden och skriv det på raden. Ett, inte alla tio. Den som gjorde förra veckans utmaning får blåsa ut ljuset.</p>
     <p class="ar">يا رب، اكتب وصاياك على قلبي</p>
-    <p class="sv">”Herre, skriv dina bud i mitt hjärta.” Alla sitter kvar, händerna i kors. Låt dem säga efter, en gång.</p>
-  </div>
-  <ol class="do">
-    <li><b>Veckans vers som lek.</b> Tre varv: viskande, högt, och sist något tokigt — robotröst eller operasångare. Låt ett barn bestämma det sista. Säg högt att det är samma mening som andningsbönen: ”Den följer med er hem.”</li>
-    <li><b>Hemuppgiften.</b> Dela ut passen och pennorna nu, inte tidigare — papper i händerna under andningsbönen blir pillande. Välj ett av de tio buden och skriv det på raden. Ett, inte alla tio. Kryssa i rutan för varje kväll ni gör andningsbönen.</li>
-    <li>Ge dem en halv minut att skriva. Gå runt och läs inte över axeln. ”Ta med passet nästa gång.”</li>
-    <li><b>Välsignelsen.</b> Den som gjorde förra veckans utmaning får blåsa ut ljuset. Fråga vem det var innan du blåser själv.</li>
-  </ol>
-  <div class="say">
-    <p class="ar">ربنا يبارككم ويحفظكم</p>
-    <p class="sv">”Herren välsigne er och bevare er.” Och sist, när de reser sig: <b>”Glöm inte skorna.”</b></p>
-  </div>
-</section>
-
-<section class="block" id="typologi">
-  <h3>Tre gånger pekar lektionen framåt</h3>
-  <div class="types">
-    <div class="type-row">
-      <div class="from"><p class="ar">خلع الحذاء</p><small>Skorna av vid busken</small></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="to"><p class="ar">الهيكل</p><small>De som tjänar i altaret</small></div>
-    </div>
-    <div class="type-row">
-      <div class="from"><p class="ar">الدم على الباب</p><small>Blodet på dörrposten</small></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="to"><p class="ar">الحمل على المذبح</p><small>Lammet på altaret</small></div>
-    </div>
-    <div class="type-row">
-      <div class="from"><p class="ar">عبور البحر</p><small>Gången genom havet</small></div>
-      <span class="arrow" aria-hidden="true">→</span>
-      <div class="to"><p class="ar">المعمودية</p><small>Dopet</small></div>
-    </div>
+    <p>”Herre, skriv dina bud i mitt hjärta.” Och sist, när de reser sig: ”Glöm inte skorna.”</p>
   </div>
 </section>
 
 <section class="block" id="forbered">
   <h3>Innan du går in</h3>
-  <p style="color:var(--sand-dim);margin:0 0 1rem">Kom tjugo minuter före. Banan måste stå klar innan första barnet kommer, annars går tiden åt till möblering. Gå rundan medsols.</p>
-  <ul class="check" id="prep">
-    <li><label><input type="checkbox"><span>Station 1: rött tyg eller ficklampa, en matta eller filt att ställa skorna på</span></label></li>
-    <li><label><input type="checkbox"><span>Station 2: fyra vikta lappar i en skål — grodor, flugor, hagel, mörker</span></label></li>
-    <li><label><input type="checkbox"><span>Station 3: två blå lakan, och plats att gå igenom</span></label></li>
-    <li><label><input type="checkbox"><span>Station 4: två kartongtavlor, tio budordskort, tre vardagskort, tejp eller kardborre</span></label></li>
-    <li><label><input type="checkbox"><span>Passen utskrivna och klippta, ett per barn plus tre extra — lägg dem vid station 4</span></label></li>
+  <p style="color:var(--dim);margin:0 0 1rem">Kom tjugo minuter före. Det enda som måste stå framme är lakanen och korten — resten bär du i fickan.</p>
+  <ul class="prep" id="prep">
+    <li><label><input type="checkbox"><span>Två blå lakan och fri golvyta att gå igenom</span></label></li>
+    <li><label><input type="checkbox"><span>Tio budordskort, klippta</span></label></li>
+    <li><label><input type="checkbox"><span>Två kartongtavlor och tejp eller kardborre</span></label></li>
+    <li><label><input type="checkbox"><span>Tre vardagskort</span></label></li>
+    <li><label><input type="checkbox"><span>Passen utskrivna, ett per barn plus tre extra</span></label></li>
     <li><label><input type="checkbox"><span>Pennor, fler än du tror</span></label></li>
-    <li><label><input type="checkbox"><span>Ljuset och tändstickorna på sin vanliga plats</span></label></li>
-    <li><label><input type="checkbox"><span>Fickguiden i fickan</span></label></li>
-    <li><label><input type="checkbox"><span>Bestämt vilka två som håller lakanen vid station 3</span></label></li>
-    <li><label><input type="checkbox"><span>Sagt vid dörren att strumpor eller barfota båda går bra, och ett extra par strumpor i väskan</span></label></li>
+    <li><label><input type="checkbox"><span>Ljuset och tändstickorna</span></label></li>
+    <li><label><input type="checkbox"><span>Bestämt vilka två som håller lakanen</span></label></li>
   </ul>
 </section>
 
 <section class="block" id="tid">
   <h3>Om tiden rinner iväg</h3>
-  <p style="color:var(--sand-dim);margin:0 0 1rem">Räkna med 35 minuter, inte 27: förflyttningar, skoravtagning och utdelning ligger utanför stationstiderna. Här är ordningen du offrar i.</p>
-  <div class="panel">
-    <h4>Korta i den här ordningen</h4>
-    <ol class="cut">
-      <li>Charaden på station 2. Två lappar i stället för fyra räcker helt.</li>
-      <li>Vardagskorten på station 4. Ta ett i stället för tre.</li>
-      <li>Guldkalven. Två meningar i stället för fem.</li>
-    </ol>
-  </div>
-  <div class="panel">
-    <h4>Hoppa aldrig över det här, även tio minuter sena</h4>
-    <ul class="cut keep" style="list-style:none">
-      <li>Skorna vid station 1. Hela lektionen hänger på den handlingen.</li>
-      <li>Gången mellan lakanen. Det är den de kommer att minnas om fem år.</li>
-      <li>Versen vid Sinai och frågan om varför Gud börjar med räddningen.</li>
-      <li>Andningsbönen. Det är det enda de kan använda på tisdag.</li>
-    </ul>
-  </div>
-  <div class="panel">
-    <h4>Blir det riktigt knäckt om tid</h4>
-    <p>Slå ihop tavlorna och vardagskorten till en enda sak: sätt upp buden och läs ett vardagskort medan de gör det.</p>
-  </div>
+  <p style="color:var(--dim);margin:0 0 1rem">Nio hållplatser på 34 minuter är tajt. Korta i den här ordningen, uppifrån.</p>
+  <ul class="trim">
+    <li><span class="mark">1</span><span>De tre <b>vardagskorten</b> vid Sinai. Ta ett i stället för tre.</span></li>
+    <li><span class="mark">2</span><span><b>Guldkalven.</b> Två meningar i stället för fem.</span></li>
+    <li><span class="mark">3</span><span><b>Hållplats 8, öknen.</b> Säg bara manna och molnpelaren, hoppa klagandet.</span></li>
+    <li><span class="mark">4</span><span><b>Hållplats 3, Midjan.</b> Tre meningar räcker: han flydde, han blev herde, det gick fyrtio år.</span></li>
+  </ul>
+  <h3 style="margin:1.6rem 0 .8rem">Hoppa aldrig över det här</h3>
+  <ul class="trim keep">
+    <li><span class="mark">★</span><span><b>Skorna vid busken.</b> Det är den handling de bär med sig in i kyrkan.</span></li>
+    <li><span class="mark">★</span><span><b>Gången mellan lakanen</b>, båda varven.</span></li>
+    <li><span class="mark">★</span><span><b>Frågan vid Sinai</b> om varför Gud börjar med räddningen.</span></li>
+    <li><span class="mark">★</span><span><b>Andningsbönen.</b> Det är det enda de kan använda på tisdag.</span></li>
+  </ul>
 </section>
 
 <section class="block" id="fragor">
   <h3>Om någon frågar</h3>
-  <div class="panel">
+  <div class="card">
     <h4>”Vi är ju egyptier. Var Gud emot Egypten?”</h4>
     <p>Den här kommer, och den är viktigare än den låter — barnen hör en berättelse där deras eget land är boven. Svara direkt och varmt, tveka inte.</p>
     <p class="ar">مُبَارَكٌ شَعْبِي مِصْرُ</p>
-    <p>”Välsignat vare Egypten, mitt folk” (Jes. 19:25). Och: när Herodes ville döda Jesus flydde familjen till Egypten. Kristus själv kom till Egypten som barn. Det var farao som sa nej till Gud, inte Egypten.</p>
+    <p>”Välsignat vare Egypten, mitt folk” (Jes. 19:25). Och när Herodes ville döda Jesus flydde familjen till Egypten. Kristus själv kom dit som barn. Det var farao som sa nej till Gud, inte Egypten.</p>
   </div>
-  <div class="panel">
+  <div class="card">
     <h4>”Varför var farao så hård?”</h4>
-    <p>Fader Tadros Malaty skriver att farao själv valde att säga nej. Varje gång han sa nej blev det lättare att säga nej nästa gång. Människan bär ansvaret för det onda hon väljer — Gud tvingade honom inte.</p>
+    <p>Fader Tadros Malaty skriver att farao själv valde att säga nej, och att varje nej gjorde nästa nej lättare. Människan bär ansvaret för det onda hon väljer.</p>
   </div>
-  <div class="panel">
+  <div class="card">
     <h4>”Varför dödade Gud barnen i Egypten?”</h4>
     <p>Erkänn att det är svårt i stället för att förklara bort det. ”Det är den svåraste natten i hela Gamla testamentet, och jag tycker också att den är svår. Farao hade själv börjat med att döda hebreiska barn i Nilen. Men jag har inget svar som gör det lätt.”</p>
   </div>
-  <div class="panel">
+  <div class="card">
     <h4>”Men vi håller ju inte sabbaten på lördagen?”</h4>
     <p>Nej, vi helgar söndagen, uppståndelsens dag. Budet handlar om att en dag i veckan tillhör Gud.</p>
   </div>
-  <div class="panel">
+  <div class="card">
     <h4>Och om någon frågar något du inte kan</h4>
     <p class="ar">مش عارف، بس هسأل أبونا وأرجع لكم</p>
     <p>”Jag vet inte, men jag frågar prästen och återkommer.” Det bygger mer förtroende än ett svar som låter säkert.</p>
@@ -607,137 +724,101 @@ html{scroll-behavior:smooth}
 </main>
 
 <footer>
-  <p><b>Huvudpoäng:</b> Gud räddade sitt folk först och gav sedan buden. De leder till ett liv med Gud och omtanke om andra.</p>
-  <p><b>Med hem:</b> <span class="ar" style="display:inline">الرَّبُّ يُقَاتِلُ عَنْكُمْ وَأَنْتُمْ تَصْمُتُونَ</span> (2 Mos. 14:14). Utmaning: använd andningsbönen innan du somnar varje kväll, och välj ett bud att göra något konkret med.</p>
-  <p>Lektionen i Söndagsskolans häfte okt–dec 2026. Bakgrunden bygger på fader Tadros Malatys kommentarer till 2 Mos. 14 och 20 (K22, K23).</p>
+  <p><b>Huvudpoäng:</b> Gud räddade sitt folk först och gav buden efteråt. De leder till ett liv med Gud och omtanke om andra.</p>
+  <p><b>Med hem:</b> <span class="ar">الرَّبُّ يُقَاتِلُ عَنْكُمْ وَأَنْتُمْ تَصْمُتُونَ</span> (2 Mos. 14:14). Utmaning: andningsbönen varje kväll innan du somnar, och ett bud att göra något konkret med.</p>
+  <p>Lektionen i Söndagsskolans häfte okt–dec 2026. Hållplats 1 knyter an till 5 december, «يوسف من العبودية لحكم مصر». Bakgrunden bygger på fader Tadros Malatys kommentarer till 2 Mos. 14 och 20 (K22, K23).</p>
 </footer>
 
 <script>
 (function(){
   "use strict";
-  var sections = Array.prototype.slice.call(document.querySelectorAll(".station"));
-  var stepsUl = document.getElementById("steps");
+  var stops = Array.prototype.slice.call(document.querySelectorAll(".stop"));
+  var route = document.getElementById("route");
+  var done = document.getElementById("roadDone");
+  var trav = document.getElementById("trav");
+  var where = document.getElementById("where");
+  var mmDone = document.getElementById("mmDone");
 
-  sections.forEach(function(sec){
-    var li = document.createElement("li");
-    var b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-current","false");
-    b.dataset.target = sec.id;
-    b.innerHTML = '<span class="dot">' + sec.dataset.step + '</span>' + sec.dataset.label;
-    b.addEventListener("click", function(){
-      document.getElementById(sec.id).scrollIntoView({block:"start"});
-    });
-    li.appendChild(b);
-    stepsUl.appendChild(li);
+  /* prickar i minikartan och nummer på översiktskartan, en per hållplats */
+  var mmDots = document.getElementById("mmDots");
+  var mapStops = document.getElementById("mapStops");
+  var svgns = "http://www.w3.org/2000/svg";
+
+  stops.forEach(function(sec, i){
+    var frac = stops.length === 1 ? 0 : i / (stops.length - 1);
+
+    var c = document.createElementNS(svgns, "circle");
+    c.setAttribute("cx", String(8 + frac * 884));
+    c.setAttribute("cy", "13");
+    c.setAttribute("r", "4.5");
+    c.setAttribute("fill", "#141B33");
+    c.setAttribute("stroke", "#5A4A2E");
+    c.setAttribute("stroke-width", "2.5");
+    mmDots.appendChild(c);
+
+    var xy = (sec.dataset.map || "0,0").split(",");
+    var pt = {x: parseFloat(xy[0]), y: parseFloat(xy[1])};
+    var g = document.createElementNS(svgns, "g");
+    var disc = document.createElementNS(svgns, "circle");
+    disc.setAttribute("cx", String(pt.x)); disc.setAttribute("cy", String(pt.y));
+    disc.setAttribute("r", "13");
+    disc.setAttribute("fill", "#141B33");
+    disc.setAttribute("stroke", "#C9A96B");
+    disc.setAttribute("stroke-width", "2");
+    var t = document.createElementNS(svgns, "text");
+    t.setAttribute("x", String(pt.x)); t.setAttribute("y", String(pt.y + 5));
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-family", "Baloo Bhaijaan 2, sans-serif");
+    t.setAttribute("font-size", "14"); t.setAttribute("font-weight", "700");
+    t.setAttribute("fill", "#C9A96B");
+    t.textContent = sec.dataset.n;
+    g.appendChild(disc); g.appendChild(t);
+    mapStops.appendChild(g);
+    sec._mapDisc = disc; sec._mapText = t; sec._mmDot = c;
   });
-  var buttons = Array.prototype.slice.call(stepsUl.querySelectorAll("button"));
 
-  function setActive(id){
-    buttons.forEach(function(b){
-      var on = b.dataset.target === id;
-      b.setAttribute("aria-current", on ? "true" : "false");
-      if(on && b.scrollIntoView){
-        var nav = b.closest("nav");
-        if(nav && nav.scrollWidth > nav.clientWidth){
-          nav.scrollTo({left: b.offsetLeft - nav.clientWidth/2 + b.offsetWidth/2, behavior:"smooth"});
-        }
+  function paint(idx){
+    stops.forEach(function(sec, i){
+      var on = i <= idx;
+      sec.classList.toggle("reached", on);
+      sec._mapDisc.setAttribute("fill", on ? "#E8A33D" : "#141B33");
+      sec._mapDisc.setAttribute("stroke", on ? "#E8A33D" : "#C9A96B");
+      sec._mapText.setAttribute("fill", on ? "#141B33" : "#C9A96B");
+      sec._mmDot.setAttribute("fill", on ? "#E8A33D" : "#141B33");
+      sec._mmDot.setAttribute("stroke", on ? "#E8A33D" : "#5A4A2E");
+    });
+    where.textContent = "Hållplats " + (idx + 1) + " av " + stops.length;
+    mmDone.setAttribute("x2", String(8 + (stops.length === 1 ? 0 : idx / (stops.length - 1)) * 884));
+  }
+
+  var queued = false;
+  function update(){
+    if(queued) return;
+    queued = true;
+    window.requestAnimationFrame(function(){
+      queued = false;
+      var rect = route.getBoundingClientRect();
+      var mark = (window.innerHeight || 800) * 0.42;
+      var y = Math.min(rect.height, Math.max(0, mark - rect.top));
+      done.style.height = y + "px";
+      trav.style.top = y + "px";
+
+      var idx = 0;
+      for(var i = 0; i < stops.length; i++){
+        if(stops[i].getBoundingClientRect().top <= mark + 10) idx = i;
       }
+      paint(idx);
     });
   }
-  setActive("s1");
 
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
-    }, {rootMargin:"-45% 0px -50% 0px", threshold:0});
-    sections.forEach(function(s){ io.observe(s); });
-  }
-
-  /* havet delar sig medan man bläddrar förbi */
-  var scene = document.getElementById("seaScene");
-  var L = document.getElementById("seaLeft"), R = document.getElementById("seaRight"),
-      F = document.getElementById("seaFloor"), W = document.getElementById("walker");
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function part(p){
-    var shift = 42 * p;
-    L.setAttribute("transform","translate(" + (-shift) + ",0)");
-    R.setAttribute("transform","translate(" + shift + ",0)");
-    F.setAttribute("opacity", Math.max(0, (p - .25) / .55));
-    W.setAttribute("opacity", Math.max(0, (p - .55) / .45));
-  }
-  if(reduce){ part(1); }
-  else if(scene){
-    var tick = false;
-    function onScroll(){
-      if(tick) return;
-      tick = true;
-      window.requestAnimationFrame(function(){
-        tick = false;
-        var r = scene.getBoundingClientRect();
-        var vh = window.innerHeight || 800;
-        var p = 1 - (r.top - vh * 0.18) / (vh * 0.62);
-        part(Math.min(1, Math.max(0, p)));
-      });
-    }
-    window.addEventListener("scroll", onScroll, {passive:true});
-    window.addEventListener("resize", onScroll);
-    onScroll();
-  }
-
-  /* andningsbönen */
-  var circle = document.getElementById("breath"),
-      bAr = document.getElementById("bAr"), bSv = document.getElementById("bSv"),
-      bGo = document.getElementById("bGo"), bCount = document.getElementById("bCount");
-  var IN_AR = "الرب يقاتل عني", IN_SV = "Herren strider för mig",
-      OUT_AR = "وأنا أصمت", OUT_SV = "Och jag är stilla";
-  var running = false, timers = [];
-
-  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-
-  function rest(){
-    running = false; clearTimers();
-    circle.classList.remove("in");
-    bAr.textContent = IN_AR; bSv.textContent = IN_SV;
-    bGo.textContent = "Starta fem andetag";
-  }
-
-  function run(){
-    running = true;
-    bGo.textContent = "Stoppa";
-    var n = 0;
-    function breath(){
-      if(!running) return;
-      n++;
-      bCount.textContent = n + " / 5";
-      circle.classList.add("in");
-      bAr.textContent = IN_AR; bSv.textContent = IN_SV;
-      later(function(){
-        if(!running) return;
-        circle.classList.remove("in");
-        bAr.textContent = OUT_AR; bSv.textContent = OUT_SV;
-        later(function(){
-          if(!running) return;
-          if(n < 5){ breath(); }
-          else { later(function(){ rest(); }, 3000); }
-        }, 4200);
-      }, 4200);
-    }
-    bCount.textContent = "0 / 5";
-    breath();
-  }
-
-  bGo.addEventListener("click", function(){
-    if(running){ rest(); bCount.textContent = "0 / 5"; }
-    else { run(); }
-  });
+  paint(0);
+  update();
+  window.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update);
 
   /* förberedelselistan minns sig själv i den här webbläsaren */
   var boxes = Array.prototype.slice.call(document.querySelectorAll("#prep input"));
-  var KEY = "uttaget-forbered-v1";
-  var saved = {};
+  var KEY = "resan-forbered-v2", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ saved = {}; }
   boxes.forEach(function(box, i){
     box.id = "prep-" + i;
