@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="/studio.css">
   <link rel="stylesheet" href="/viewfinder.css">
   <link rel="stylesheet" href="/cinema.css">
+  <link rel="stylesheet" href="/effects/islands.css">
   <script defer src="/vendor/gsap.min.js"></script>
   <script defer src="/vendor/ScrollTrigger.min.js"></script>
   <script defer src="/vendor/SplitText.min.js"></script>
@@ -44,6 +45,7 @@
   <script defer src="/annnimate.js"></script>
   <script defer src="/viewfinder.js"></script>
   <script type="module" src="/effects/materials.js"></script>
+  <script type="module" src="/effects/islands.js"></script>
 </head>
 <body class="page-om">
   <a class="skip-link" href="#innehall">Hoppa till innehållet</a>
@@ -62,7 +64,7 @@
       <figure class="about-visual"><div class="about-image" data-iris><img width="1300" height="1625" src="/assets/camera.jpg" alt="En kamera – en inblick i hantverket bakom bilderna" loading="lazy"></div><figcaption>Bakom kameran, nära berättelsen.</figcaption></figure>
     </section>
 
-<section class="journey section-pad" aria-labelledby="journey-title"><div class="journey-heading"><span class="eyebrow">Från första hej till färdiga bilder</span><h2 id="journey-title" data-anm-scroll-text-reveal data-anm-type="lines" data-reveal>En enkel väg till<br><em>något oförglömligt.</em></h2></div><div class="journey-grid"><article data-reveal><h3>Vi lär känna varandra.</h3><p>Ni berättar om er dag, era planer och vad som är viktigt för er. Vi hittar känslan tillsammans.</p></article><article data-reveal><h3>Ni är mitt i allt.</h3><p>På bröllopsdagen får ni vara närvarande. Jag följer er, hjälper till vid porträtten och fångar resten.</p></article><article data-reveal><h3>Ni får återuppleva.</h3><p>Ett omsorgsfullt redigerat galleri. Bilder att dela med era närmaste och komma tillbaka till, om och om igen.</p></article></div></section>
+<section class="journey section-pad" aria-labelledby="journey-title" data-island-scope><div class="journey-heading"><span class="eyebrow">Från första hej till färdiga bilder</span><h2 id="journey-title" data-anm-scroll-text-reveal data-anm-type="lines" data-reveal>En enkel väg till<br><em>något oförglömligt.</em></h2></div><div class="journey-grid" data-island-fallback><article data-reveal data-stack-card data-image="/assets/table.jpg" data-image-alt="Ett ljust bröllopsbord med blommor, glas och varsamt vald dukning."><h3>Vi lär känna varandra.</h3><p>Ni berättar om er dag, era planer och vad som är viktigt för er. Vi hittar känslan tillsammans.</p></article><article data-reveal data-stack-card data-image="/assets/vows.jpg" data-image-alt="Ett nygift par firar tillsammans på en båt dekorerad med blommor."><h3>Ni är mitt i allt.</h3><p>På bröllopsdagen får ni vara närvarande. Jag följer er, hjälper till vid porträtten och fångar resten.</p></article><article data-reveal data-stack-card data-image="/assets/embrace.jpg" data-image-alt="Ett brudpar står nära varandra vid havet, med slöjan över stranden."><h3>Ni får återuppleva.</h3><p>Ett omsorgsfullt redigerat galleri. Bilder att dela med era närmaste och komma tillbaka till, om och om igen.</p></article></div><div data-island="stack-reveal"></div></section>
 
 <section class="page-cta section-pad" aria-labelledby="page-cta-title"><h2 id="page-cta-title">Vilka ögonblick<br><em>vill ni minnas?</em></h2><a href="/kontakt/" class="button button-burgundy">Planera er dag</a></section>
 </main>
